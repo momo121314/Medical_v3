@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميديكا — دليلك الطبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1B6CA8;--primary-light:#2E86C1;--primary-pale:#EBF5FB;
+  --red:#E74C3C;--red-pale:#FDEDEC;
+  --green:#1E8449;--green-pale:#EAFAF1;
+  --orange:#E67E22;--orange-pale:#FEF9E7;
+  --purple:#7D3C98;--purple-pale:#F5EEF8;
+  --gray-1:#F8F9FA;--gray-2:#F1F3F4;--gray-3:#E8EAED;
+  --gray-4:#BDC3C7;--gray-5:#7F8C8D;--gray-6:#2C3E50;
+  --white:#FFFFFF;--shadow:0 2px 20px rgba(0,0,0,.08);
+  --shadow-md:0 8px 40px rgba(0,0,0,.12);--radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--gray-1);color:var(--gray-6);direction:rtl}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#f1f1f1}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:5px}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;inset-inline:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-3);height:68px;display:flex;align-items:center;padding:0 40px;gap:32px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.nav-logo-text{font-size:22px;font-weight:900;color:var(--primary);letter-spacing:-0.5px}
+.nav-logo-text span{color:var(--gray-5);font-weight:400;font-size:13px;display:block;margin-top:-4px}
+.nav-links{display:flex;gap:4px;margin-right:auto}
+.nav-link{font-size:14px;font-weight:500;padding:8px 18px;border-radius:30px;cursor:pointer;color:var(--gray-5);transition:all .2s;text-decoration:none;border:none;background:none}
+.nav-link:hover,.nav-link.active{background:var(--primary-pale);color:var(--primary)}
+.nav-search{display:flex;align-items:center;gap:8px;background:var(--gray-2);border:1.5px solid var(--gray-3);border-radius:30px;padding:8px 16px;transition:all .2s;min-width:220px}
+.nav-search:focus-within{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(27,108,168,.1)}
+.nav-search input{border:none;background:none;font-family:'Tajawal';font-size:14px;color:var(--gray-6);width:100%;outline:none}
+.nav-search input::placeholder{color:var(--gray-4)}
+
+/* ===== HERO ===== */
+.hero{margin-top:68px;background:linear-gradient(135deg,#1B6CA8 0%,#154360 100%);padding:70px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{max-width:1100px;margin:0 auto;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,.9);margin-bottom:20px;letter-spacing:1px}
+.hero h1{font-size:clamp(32px,4vw,52px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:16px}
+.hero h1 span{color:#AED6F1}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:32px}
+.hero-stats{display:flex;gap:32px}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:28px;font-weight:900;color:#fff}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:28px;backdrop-filter:blur(10px)}
+.hero-card-title{color:rgba(255,255,255,.7);font-size:12px;letter-spacing:2px;margin-bottom:16px}
+.symptom-chips{display:flex;flex-wrap:wrap;gap:8px}
+.symptom-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 14px;font-size:13px;color:#fff;cursor:pointer;transition:all .2s}
+.symptom-chip:hover,.symptom-chip.selected{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.5)}
+.hero-check-btn{margin-top:16px;width:100%;padding:12px;background:#fff;color:var(--primary);border:none;border-radius:12px;font-family:'Tajawal';font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.hero-check-btn:hover{background:#AED6F1}
+
+/* ===== RESULTS PANEL ===== */
+#resultsPanel{max-width:1100px;margin:0 auto;padding:30px 40px 0;display:none}
+.results-title{font-size:16px;font-weight:700;color:var(--gray-6);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.result-card{background:#fff;border-radius:var(--radius);padding:20px;border:2px solid var(--gray-3);cursor:pointer;transition:all .3s;position:relative}
+.result-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.result-match{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.match-high{background:#EAFAF1;color:var(--green)}
+.match-mid{background:#FEF9E7;color:var(--orange)}
+.result-card-icon{font-size:32px;margin-bottom:10px}
+.result-card-name{font-size:17px;font-weight:700;margin-bottom:6px}
+.result-card-desc{font-size:13px;color:var(--gray-5);line-height:1.6}
+.result-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rtag{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--gray-2);color:var(--gray-5)}
+
+/* ===== MAIN CONTENT ===== */
+.main{max-width:1100px;margin:0 auto;padding:50px 40px}
+
+/* ===== SECTION HEADER ===== */
+.sec-header{margin-bottom:32px}
+.sec-tag{display:inline-flex;align-items:center;gap:6px;background:var(--primary-pale);color:var(--primary);font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:10px}
+.sec-title{font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--gray-6)}
+.sec-sub{font-size:14px;color:var(--gray-5);margin-top:6px}
+
+/* ===== CATEGORY TABS ===== */
+.cat-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.cat-tab{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:30px;border:1.5px solid var(--gray-3);background:#fff;font-family:'Tajawal';font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--gray-5)}
+.cat-tab:hover{border-color:var(--primary);color:var(--primary)}
+.cat-tab.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(27,108,168,.3)}
+.cat-tab-dot{width:10px;height:10px;border-radius:50%}
+
+/* ===== DISEASE GRID ===== */
+.disease-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.disease-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:all .3s;border:1.5px solid var(--gray-3)}
+.disease-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+.dc-header{padding:20px 20px 14px;display:flex;align-items:flex-start;gap:14px}
+.dc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.dc-meta{flex:1}
+.dc-category{font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:4px}
+.dc-name{font-size:17px;font-weight:800;color:var(--gray-6)}
+.dc-body{padding:0 20px 16px}
+.dc-desc{font-size:13px;color:var(--gray-5);line-height:1.7;margin-bottom:12px}
+.dc-symptoms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.dsym{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:500}
+.dc-footer{padding:14px 20px;border-top:1px solid var(--gray-2);display:flex;align-items:center;justify-content:space-between}
+.dc-severity{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.severity-dots{display:flex;gap:3px}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--gray-3)}
+.sdot.filled{background:currentColor}
+.dc-btn{font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;border:none;cursor:pointer;font-family:'Tajawal';transition:all .2s}
+
+/* ===== BODY MAP ===== */
+.bodymap-wrap{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.bodymap-svg-wrap{position:relative;display:flex;justify-content:center}
+.body-svg{width:100%;max-width:220px}
+.body-zone{cursor:pointer;transition:all .2s;opacity:.7}
+.body-zone:hover{opacity:1}
+.body-zone.active{opacity:1}
+.bodymap-info{padding-top:10px}
+.bm-placeholder{text-align:center;padding:40px 20px;color:var(--gray-4)}
+.bm-placeholder-icon{font-size:48px;margin-bottom:12px}
+.bm-placeholder-text{font-size:14px}
+.bm-selected{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.bm-zone-title{font-size:22px;font-weight:900;margin-bottom:6px;color:var(--gray-6)}
+.bm-zone-sub{font-size:13px;color:var(--gray-5);margin-bottom:20px}
+.bm-diseases{display:flex;flex-direction:column;gap:10px}
+.bm-disease{background:var(--gray-1);border-radius:12px;padding:14px 16px;border:1.5px solid var(--gray-3);cursor:pointer;transition:all .2s}
+.bm-disease:hover{border-color:var(--primary);background:var(--primary-pale)}
+.bm-disease-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.bm-disease-desc{font-size:12px;color:var(--gray-5)}
+
+/* ===== MODAL ===== */
+#modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+#modal.show{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px)}
+.modal-box{position:relative;background:#fff;border-radius:24px;max-width:680px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.2);animation:modalIn .3s cubic-bezier(.16,1,.3,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{padding:28px 28px 20px;border-bottom:1px solid var(--gray-2);position:sticky;top:0;background:#fff;z-index:1;display:flex;align-items:center;gap:16px}
+.modal-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.modal-title-wrap{flex:1}
+.modal-category{font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:4px}
+.modal-title{font-size:22px;font-weight:900;color:var(--gray-6)}
+.modal-close{width:36px;height:36px;border-radius:50%;border:none;background:var(--gray-2);color:var(--gray-5);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.modal-close:hover{background:var(--gray-3);color:var(--gray-6)}
+.modal-body{padding:24px 28px}
+.modal-section{margin-bottom:24px}
+.modal-section-title{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--gray-4);margin-bottom:12px;text-transform:uppercase}
+.modal-desc{font-size:15px;line-height:1.85;color:var(--gray-6)}
+.modal-symptoms{display:flex;flex-wrap:wrap;gap:8px}
+.msym{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-info-box{background:var(--gray-1);border-radius:12px;padding:14px}
+.mib-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gray-4);margin-bottom:6px}
+.mib-value{font-size:15px;font-weight:700;color:var(--gray-6)}
+.modal-warning{background:#FEF9E7;border:1.5px solid #F0B27A;border-radius:12px;padding:14px 16px;display:flex;gap:10px;font-size:13px;color:#784212;line-height:1.6}
+.modal-footer{padding:16px 28px 24px;display:flex;gap:10px}
+.modal-btn{flex:1;padding:12px;border-radius:12px;border:none;font-family:'Tajawal';font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.modal-btn-primary{background:var(--primary);color:#fff}
+.modal-btn-primary:hover{background:var(--primary-light)}
+.modal-btn-sec{background:var(--gray-2);color:var(--gray-6)}
+.modal-btn-sec:hover{background:var(--gray-3)}
+
+/* ===== TIPS SECTION ===== */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tip-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-top:3px solid}
+.tip-icon{font-size:32px;margin-bottom:12px}
+.tip-title{font-size:16px;font-weight:800;margin-bottom:8px}
+.tip-text{font-size:13px;color:var(--gray-5);line-height:1.7}
+
+/* ===== DISCLAIMER ===== */
+.disclaimer{background:linear-gradient(135deg,#FEF9E7,#FDF2E9);border:1.5px solid #F0B27A;border-radius:var(--radius);padding:20px 24px;display:flex;gap:14px;align-items:flex-start;margin:40px 0 0}
+.disc-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.disc-title{font-size:15px;font-weight:800;color:#784212;margin-bottom:4px}
+.disc-text{font-size:13px;color:#935116;line-height:1.7}
+
+/* ===== SEARCH RESULTS ===== */
+#searchResults{position:absolute;top:100%;right:0;left:0;background:#fff;border-radius:12px;box-shadow:var(--shadow-md);margin-top:8px;overflow:hidden;display:none;z-index:200;max-height:320px;overflow-y:auto}
+.sr-item{padding:12px 16px;cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--gray-2)}
+.sr-item:hover{background:var(--primary-pale)}
+.sr-item:last-child{border-bottom:none}
+.sr-icon{font-size:20px}
+.sr-name{font-size:14px;font-weight:700}
+.sr-desc{font-size:12px;color:var(--gray-5)}
+.nav-search-wrap{position:relative}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 16px;gap:12px}
+  .nav-links{display:none}
+  .hero{padding:40px 16px}
+  .hero-content{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .main{padding:30px 16px}
+  .bodymap-wrap{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  #resultsPanel{padding:20px 16px 0}
+}
+
+/* CHECKER */
+.step-ind{color:rgba(255,255,255,.3);font-size:14px;cursor:pointer;transition:all .2s}
+.step-ind.active{color:#fff;font-size:16px}
+.step-ind.done{color:#A9DFBF}
+.checker-step{animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.area-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:9px 12px;font-size:12px;color:#fff;cursor:pointer;text-align:center;transition:all .2s;font-family:'Tajawal'}
+.area-btn:hover,.area-btn.selected{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.6)}
+.sym-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 12px;font-size:12px;color:#fff;cursor:pointer;transition:all .2s;font-family:'Tajawal',sans-serif}
+.sym-chip:hover,.sym-chip.sel{background:rgba(255,255,255,.3);border-color:#fff}
+.info-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;color:rgba(255,255,255,.8);cursor:pointer;transition:all .2s;font-family:'Tajawal'}
+.info-chip:hover,.info-chip.sel{background:rgba(255,255,255,.25);color:#fff;border-color:rgba(255,255,255,.5)}
+.result-urgent{background:#FDEDEC;border:2px solid var(--red);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start}
+.result-score-bar{height:6px;border-radius:3px;margin-top:6px;transition:width .8s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* AI Analysis box */
+.ai-analysis-box{background:linear-gradient(135deg,var(--primary-pale),#fff);border:1.5px solid rgba(27,108,168,.2);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.ai-analysis-title{font-size:13px;font-weight:800;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ai-analysis-text{font-size:14px;line-height:1.85;color:var(--gray-6)}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-btn{font-family:'Tajawal';font-size:14px;font-weight:700;padding:10px 24px;border-radius:30px;cursor:pointer;transition:all .2s;border:2px solid var(--primary);color:var(--primary);background:var(--primary-pale)}
+.modal-btn:hover{transform:scale(1.03)}
+.modal-btn-sec{background:var(--gray-2);border-color:var(--gray-3);color:var(--gray-5)}
+</style>
+</head>
+<body>
+
+<!-- ══ LEGAL DISCLAIMER BANNER ══ -->
+<div id="disclaimerBanner" style="
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+  border-top:3px solid #E74C3C;
+  padding:16px 24px;
+  display:flex;align-items:center;gap:16px;
+  box-shadow:0 -4px 30px rgba(0,0,0,.4);
+  animation:slideUp .5s ease;
+">
+  <div style="font-size:28px;flex-shrink:0">⚖️</div>
+  <div style="flex:1">
+    <div style="color:#E74C3C;font-size:13px;font-weight:900;letter-spacing:1px;margin-bottom:4px">
+      ⚠️ إخلاء مسؤولية قانوني — يُرجى القراءة قبل الاستخدام
+    </div>
+    <div style="color:rgba(255,255,255,.75);font-size:12px;line-height:1.6">
+      هذا الموقع <strong style="color:#FFD700">للأغراض التعليمية والتثقيف الصحي فقط</strong>، ولا يُعدّ بديلاً عن الاستشارة الطبية المتخصصة.
+      لا يجوز الاعتماد عليه في التشخيص أو العلاج أو اتخاذ أي قرار طبي.
+      في حالة الشعور بأعراض، <strong style="color:#E74C3C">استشر طبيبك المختص فوراً.</strong>
+    </div>
+  </div>
+  <button onclick="document.getElementById('disclaimerBanner').style.display='none';localStorage.setItem('disc_accepted','1')"
+    style="background:#E74C3C;color:#fff;border:none;border-radius:10px;padding:10px 20px;
+    font-family:'Tajawal';font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;
+    transition:all .2s;white-space:nowrap"
+    onmouseover="this.style.background='#c0392b'" onmouseout="this.style.background='#E74C3C'">
+    فهمت وأوافق ✓
+  </button>
+</div>
+<style>
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+</style>
+<script>
+if(localStorage.getItem('disc_accepted')==='1'){
+  document.getElementById('disclaimerBanner').style.display='none';
+}
+</script>
+
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">⚕</div>
+    <div class="nav-logo-text">ميديكا<span>دليلك الطبي الشامل</span></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="#diseases">الأمراض</a>
+    <a class="nav-link" href="#bodymap">خريطة الجسم</a>
+    <a class="nav-link" href="#tips">نصائح صحية</a>
+  </div>
+  <div class="nav-search-wrap">
+    <div class="nav-search">
+      <span style="color:var(--gray-4)">🔍</span>
+      <input type="text" placeholder="ابحث عن مرض أو عرض..." id="searchInput" oninput="handleSearch(this.value)" autocomplete="off">
+    </div>
+    <div id="searchResults"></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">🏥 دليل طبي موثوق</div>
+      <h1>تعرّف على أعراضك<br><span>وافهم صحتك</span></h1>
+      <p class="hero-sub">اختر أعراضك من القائمة واكتشف الأمراض المحتملة مع شرح طبي مفصل من متخصصين</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">55+</div><div class="hero-stat-label">مرض موثق</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">10</div><div class="hero-stat-label">تخصصات طبية</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">عرض مرضي</div></div>
+      </div>
+    </div>
+    <div class="hero-card" style="padding:0;overflow:hidden">
+      <!-- STEP HEADER -->
+      <div style="padding:16px 20px 12px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between">
+        <div style="color:rgba(255,255,255,.8);font-size:11px;letter-spacing:2px">🔍 محدد الأعراض الذكي</div>
+        <div id="stepIndicator" style="display:flex;gap:5px">
+          <span class="step-ind active" data-step="0">①</span>
+          <span class="step-ind" data-step="1">②</span>
+          <span class="step-ind" data-step="2">③</span>
+          <span class="step-ind" data-step="3">④</span>
+        </div>
+      </div>
+      <!-- STEPS CONTENT -->
+      <div id="checkerSteps" style="padding:16px 20px 20px">
+        <!-- STEP 0: Category -->
+        <div id="step0" class="checker-step">
+          <div style="color:rgba(255,255,255,.9);font-size:14px;font-weight:700;margin-bottom:12px">أين يقع الألم الرئيسي؟</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="area-btn" onclick="selectArea('head',this)">🧠 الرأس والعنق</div>
+            <div class="area-btn" onclick="selectArea('chest',this)">🫀 الصدر والقلب</div>
+            <div class="area-btn" onclick="selectArea('abdomen',this)">🫃 البطن والهضم</div>
+            <div class="area-btn" onclick="selectArea('limbs',this)">🦴 العظام والأطراف</div>
+            <div class="area-btn" onclick="selectArea('skin',this)">🧴 الجلد</div>
+            <div class="area-btn" onclick="selectArea('general',this)">🌡️ عام / لا أعرف</div>
+          </div>
+        </div>
+        <!-- STEP 1: Symptoms by area -->
+        <div id="step1" class="checker-step" style="display:none">
+          <div style="color:rgba(255,255,255,.9);font-size:14px;font-weight:700;margin-bottom:4px">اختر أعراضك <span style="opacity:.6;font-size:12px">(يمكن اختيار أكثر من واحد)</span></div>
+          <div id="areaSymptoms" style="display:flex;flex-wrap:wrap;gap:6px;max-height:160px;overflow-y:auto;margin-bottom:10px"></div>
+          <button class="hero-check-btn" style="margin-top:8px" onclick="goStep(2)">التالي ←</button>
+        </div>
+        <!-- STEP 2: Extra info -->
+        <div id="step2" class="checker-step" style="display:none">
+          <div style="color:rgba(255,255,255,.9);font-size:14px;font-weight:700;margin-bottom:12px">معلومات إضافية</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div>
+              <div style="color:rgba(255,255,255,.6);font-size:12px;margin-bottom:5px">العمر التقريبي:</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="info-chip" onclick="selectInfo('age','child',this)">🧒 طفل (0-12)</span>
+                <span class="info-chip" onclick="selectInfo('age','teen',this)">🧑 مراهق (13-18)</span>
+                <span class="info-chip" onclick="selectInfo('age','adult',this)">👨 بالغ (19-50)</span>
+                <span class="info-chip" onclick="selectInfo('age','senior',this)">👴 كبير (+50)</span>
+              </div>
+            </div>
+            <div>
+              <div style="color:rgba(255,255,255,.6);font-size:12px;margin-bottom:5px">مدة الأعراض:</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="info-chip" onclick="selectInfo('dur','hours',this)">⚡ ساعات</span>
+                <span class="info-chip" onclick="selectInfo('dur','days',this)">📅 أيام</span>
+                <span class="info-chip" onclick="selectInfo('dur','weeks',this)">🗓️ أسابيع</span>
+                <span class="info-chip" onclick="selectInfo('dur','months',this)">📆 أشهر فأكثر</span>
+              </div>
+            </div>
+            <div>
+              <div style="color:rgba(255,255,255,.6);font-size:12px;margin-bottom:5px">شدة الألم:</div>
+              <div style="display:flex;gap:6px">
+                <span class="info-chip" onclick="selectInfo('sev','mild',this)">😌 خفيف</span>
+                <span class="info-chip" onclick="selectInfo('sev','moderate',this)">😣 متوسط</span>
+                <span class="info-chip" onclick="selectInfo('sev','severe',this)">😰 شديد</span>
+              </div>
+            </div>
+          </div>
+          <button class="hero-check-btn" style="margin-top:12px" onclick="runAICheck()">🤖 تحليل بالذكاء الاصطناعي</button>
+        </div>
+        <!-- STEP 3: Loading / Results summary -->
+        <div id="step3" class="checker-step" style="display:none;text-align:center;padding:20px 0">
+          <div id="aiLoading">
+            <div style="font-size:36px;animation:spin 1s linear infinite;display:inline-block">🔄</div>
+            <div style="color:rgba(255,255,255,.8);margin-top:10px;font-size:13px">يحلل الذكاء الاصطناعي أعراضك...</div>
+          </div>
+          <div id="aiDone" style="display:none">
+            <div style="font-size:36px">✅</div>
+            <div style="color:#fff;font-weight:700;font-size:15px;margin-top:8px">اكتمل التحليل!</div>
+            <div style="color:rgba(255,255,255,.6);font-size:12px;margin-top:4px">انظر النتائج أدناه</div>
+            <button class="hero-check-btn" style="margin-top:12px" onclick="resetChecker()">🔄 فحص جديد</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="resultsPanel">
+  <div class="results-title">🎯 <span id="resultsTitle">نتائج الفحص</span></div>
+  <div class="results-grid" id="resultsGrid"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- DISEASES -->
+  <div id="diseases" style="padding-top:20px">
+    <div class="sec-header">
+      <div class="sec-tag">📋 DISEASES</div>
+      <div class="sec-title">الأمراض والحالات الطبية</div>
+      <div class="sec-sub">اضغط على أي مرض لعرض تفاصيله الكاملة</div>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="filterCat('all',this)">
+        <span class="cat-tab-dot" style="background:var(--primary)"></span>الكل
+      </button>
+      <button class="cat-tab" onclick="filterCat('heart',this)">
+        <span class="cat-tab-dot" style="background:var(--red)"></span>❤️ القلب والأوعية
+      </button>
+      <button class="cat-tab" onclick="filterCat('resp',this)">
+        <span class="cat-tab-dot" style="background:var(--primary)"></span>🫁 الجهاز التنفسي
+      </button>
+      <button class="cat-tab" onclick="filterCat('digest',this)">
+        <span class="cat-tab-dot" style="background:var(--green)"></span>🫀 الجهاز الهضمي
+      </button>
+      <button class="cat-tab" onclick="filterCat('general',this)">
+        <span class="cat-tab-dot" style="background:var(--orange)"></span>🌡️ أمراض عامة
+      </button>
+      <button class="cat-tab" onclick="filterCat('neuro',this)"><span class="cat-tab-dot" style="background:#8E44AD"></span>🧠 مخ وأعصاب</button>
+      <button class="cat-tab" onclick="filterCat('bones',this)"><span class="cat-tab-dot" style="background:#7F8C8D"></span>🦴 عظام</button>
+      <button class="cat-tab" onclick="filterCat('skin',this)"><span class="cat-tab-dot" style="background:#E91E8C"></span>🧴 جلدية</button>
+      <button class="cat-tab" onclick="filterCat('kidney',this)"><span class="cat-tab-dot" style="background:#16A085"></span>🫘 كلى</button>
+      <button class="cat-tab" onclick="filterCat('eye',this)"><span class="cat-tab-dot" style="background:#2980B9"></span>👁️ عيون</button>
+      <button class="cat-tab" onclick="filterCat('endo',this)"><span class="cat-tab-dot" style="background:#D35400"></span>⚗️ غدد</button>
+    </div>
+
+    <div class="disease-grid" id="diseaseGrid"></div>
+  </div>
+
+  <!-- BODY MAP -->
+  <div id="bodymap" style="margin-top:70px">
+    <div class="sec-header">
+      <div class="sec-tag">🫀 BODY MAP</div>
+      <div class="sec-title">خريطة الجسم التفاعلية</div>
+      <div class="sec-sub">اضغط على منطقة في جسم الإنسان لعرض الأمراض المرتبطة</div>
+    </div>
+    <div class="bodymap-wrap">
+      <div class="bodymap-svg-wrap">
+        <svg class="body-svg" viewBox="0 0 200 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Head -->
+          <g class="body-zone" id="zone-head" onclick="selectZone('head')" fill="#AED6F1" stroke="#2980B9" stroke-width="1.5">
+            <ellipse cx="100" cy="45" rx="38" ry="42"/>
+            <text x="100" y="50" text-anchor="middle" fill="#1B6CA8" font-size="10" font-family="Tajawal" font-weight="700">الرأس</text>
+          </g>
+          <!-- Neck -->
+          <g class="body-zone" id="zone-neck" onclick="selectZone('neck')" fill="#AED6F1" stroke="#2980B9" stroke-width="1.5">
+            <rect x="86" y="84" width="28" height="22" rx="6"/>
+          </g>
+          <!-- Chest -->
+          <g class="body-zone" id="zone-chest" onclick="selectZone('chest')" fill="#F1948A" stroke="#E74C3C" stroke-width="1.5">
+            <path d="M62,106 Q60,104 58,120 L56,165 Q60,172 100,175 Q140,172 144,165 L142,120 Q140,104 138,106 Z"/>
+            <text x="100" y="148" text-anchor="middle" fill="#922B21" font-size="10" font-family="Tajawal" font-weight="700">الصدر</text>
+          </g>
+          <!-- Abdomen -->
+          <g class="body-zone" id="zone-abdomen" onclick="selectZone('abdomen')" fill="#A9DFBF" stroke="#1E8449" stroke-width="1.5">
+            <path d="M56,165 Q58,175 60,200 L62,240 Q80,246 100,247 Q120,246 138,240 L140,200 Q142,175 144,165 Q100,172 56,165Z"/>
+            <text x="100" y="210" text-anchor="middle" fill="#1A5E34" font-size="10" font-family="Tajawal" font-weight="700">البطن</text>
+          </g>
+          <!-- Left Arm -->
+          <g class="body-zone" id="zone-leftarm" onclick="selectZone('arms')" fill="#D7BDE2" stroke="#7D3C98" stroke-width="1.5">
+            <path d="M56,110 Q42,115 36,130 L28,185 Q30,192 38,192 L44,185 L48,140 Q52,125 60,120Z"/>
+          </g>
+          <!-- Right Arm -->
+          <g class="body-zone" id="zone-rightarm" onclick="selectZone('arms')" fill="#D7BDE2" stroke="#7D3C98" stroke-width="1.5">
+            <path d="M144,110 Q158,115 164,130 L172,185 Q170,192 162,192 L156,185 L152,140 Q148,125 140,120Z"/>
+          </g>
+          <!-- Left Leg -->
+          <g class="body-zone" id="zone-leftleg" onclick="selectZone('legs')" fill="#FAD7A0" stroke="#E67E22" stroke-width="1.5">
+            <path d="M62,242 L58,310 L54,380 Q55,395 68,396 L76,395 L78,325 L84,246Z"/>
+          </g>
+          <!-- Right Leg -->
+          <g class="body-zone" id="zone-rightleg" onclick="selectZone('legs')" fill="#FAD7A0" stroke="#E67E22" stroke-width="1.5">
+            <path d="M138,242 L142,310 L146,380 Q145,395 132,396 L124,395 L122,325 L116,246Z"/>
+          </g>
+          <!-- Pelvis -->
+          <g class="body-zone" id="zone-pelvis" onclick="selectZone('abdomen')" fill="#A9DFBF" stroke="#1E8449" stroke-width="1.5">
+            <path d="M62,240 L58,260 Q80,268 100,268 Q120,268 142,260 L138,240 Q120,247 100,247 Q80,247 62,240Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bodymap-info" id="bodymapInfo">
+        <div class="bm-placeholder">
+          <div class="bm-placeholder-icon">👆</div>
+          <div class="bm-placeholder-text">اضغط على أي منطقة من جسم الإنسان<br>لعرض الأمراض المرتبطة بها</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div id="tips" style="margin-top:70px">
+    <div class="sec-header">
+      <div class="sec-tag">💡 HEALTH TIPS</div>
+      <div class="sec-title">نصائح صحية وقائية</div>
+      <div class="sec-sub">عادات يومية تحافظ على صحتك</div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card" style="border-color:var(--red)">
+        <div class="tip-icon">❤️</div>
+        <div class="tip-title">صحة القلب</div>
+        <div class="tip-text">مارس 30 دقيقة من المشي يومياً، تجنب الأطعمة المالحة والدهون المشبعة، وتحقق من ضغط دمك بانتظام</div>
+      </div>
+      <div class="tip-card" style="border-color:var(--primary)">
+        <div class="tip-icon">🫁</div>
+        <div class="tip-title">صحة التنفس</div>
+        <div class="tip-text">ابتعد عن الدخان والتدخين السلبي، احرص على تهوية المنزل، وارتدِ الكمامة في الأماكن الملوثة</div>
+      </div>
+      <div class="tip-card" style="border-color:var(--green)">
+        <div class="tip-icon">🥗</div>
+        <div class="tip-title">صحة الهضم</div>
+        <div class="tip-text">تناول الألياف الغذائية يومياً، اشرب 8 أكواب ماء، وتجنب الوجبات السريعة والتوابل الحارة الزائدة</div>
+      </div>
+      <div class="tip-card" style="border-color:var(--orange)">
+        <div class="tip-icon">😴</div>
+        <div class="tip-title">النوم الصحي</div>
+        <div class="tip-text">نم 7-8 ساعات يومياً، تجنب الشاشات قبل النوم بساعة، واحرص على وقت نوم منتظم</div>
+      </div>
+      <div class="tip-card" style="border-color:var(--purple)">
+        <div class="tip-icon">🧘</div>
+        <div class="tip-title">الصحة النفسية</div>
+        <div class="tip-text">خصص وقتاً للاسترخاء يومياً، تحدث مع أصدقائك، ولا تتردد في طلب المساعدة عند الحاجة</div>
+      </div>
+      <div class="tip-card" style="border-color:#16A085">
+        <div class="tip-icon">💊</div>
+        <div class="tip-title">الفحوصات الدورية</div>
+        <div class="tip-text">افحص السكر والضغط والكوليسترول سنوياً، والتزم بمواعيد التطعيمات الوقائية</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL DISCLAIMER -->
+  <div style="
+    background:linear-gradient(135deg,#0D1B2A,#1B2838);
+    border-radius:20px;
+    margin:50px 0 0;
+    padding:40px;
+    border:1px solid rgba(231,76,60,.3);
+    position:relative;
+    overflow:hidden;
+  ">
+    <!-- Background pattern -->
+    <div style="position:absolute;inset:0;opacity:.04;background:repeating-linear-gradient(45deg,#E74C3C 0,#E74C3C 1px,transparent 0,transparent 50%);background-size:10px 10px;pointer-events:none"></div>
+
+    <div style="position:relative;z-index:1">
+      <!-- Title -->
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:52px;height:52px;background:rgba(231,76,60,.15);border:2px solid #E74C3C;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0">⚖️</div>
+        <div>
+          <div style="color:#E74C3C;font-size:10px;font-weight:700;letter-spacing:4px;margin-bottom:4px">LEGAL DISCLAIMER</div>
+          <div style="color:#fff;font-size:22px;font-weight:900">إخلاء المسؤولية القانوني</div>
+        </div>
+      </div>
+
+      <!-- Main text -->
+      <div style="background:rgba(255,255,255,.04);border-radius:14px;padding:24px;margin-bottom:20px;border:1px solid rgba(255,255,255,.08)">
+        <p style="color:rgba(255,255,255,.85);font-size:15px;line-height:2;margin-bottom:16px">
+          يُقرّ موقع <strong style="color:#FFD700">ميديكا</strong> صراحةً بأن جميع المحتويات والمعلومات والبيانات الطبية المنشورة فيه
+          <strong style="color:#E74C3C"> مُعدّة للأغراض التعليمية والتثقيف الصحي العام فحسب</strong>،
+          ولا تُشكّل بأي حال من الأحوال ممارسةً للمهنة الطبية أو تقديماً لاستشارة طبية متخصصة.
+        </p>
+        <p style="color:rgba(255,255,255,.7);font-size:13px;line-height:1.9">
+          إن المعلومات الواردة في هذا الموقع لا تحلّ محل الفحص السريري المباشر، ولا تُغني عن تشخيص الطبيب المختص
+          أو وصفه للعلاج المناسب. كل حالة طبية فريدة بطبيعتها وتستوجب تقييماً شخصياً من قِبل متخصص مؤهّل.
+        </p>
+      </div>
+
+      <!-- Warning items -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:24px">
+        <div style="display:flex;gap:10px;background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.2);border-radius:12px;padding:14px">
+          <span style="font-size:20px;flex-shrink:0">🚫</span>
+          <div>
+            <div style="color:#E74C3C;font-size:12px;font-weight:700;margin-bottom:3px">لا للتشخيص الذاتي</div>
+            <div style="color:rgba(255,255,255,.55);font-size:11px;line-height:1.6">لا تُشخّص نفسك أو غيرك بناءً على هذا الموقع مهما بدت الأعراض مطابقة</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.2);border-radius:12px;padding:14px">
+          <span style="font-size:20px;flex-shrink:0">💊</span>
+          <div>
+            <div style="color:#FFD700;font-size:12px;font-weight:700;margin-bottom:3px">لا للعلاج الذاتي</div>
+            <div style="color:rgba(255,255,255,.55);font-size:11px;line-height:1.6">لا تبدأ أو تُوقف أي دواء دون استشارة طبيب مرخّص ومؤهّل</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);border-radius:12px;padding:14px">
+          <span style="font-size:20px;flex-shrink:0">🏥</span>
+          <div>
+            <div style="color:#00ff88;font-size:12px;font-weight:700;margin-bottom:3px">الطبيب أولاً دائماً</div>
+            <div style="color:rgba(255,255,255,.55);font-size:11px;line-height:1.6">عند أي أعراض مقلقة، اذهب للطبيب فوراً ولا تنتظر</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:12px;padding:14px">
+          <span style="font-size:20px;flex-shrink:0">🤖</span>
+          <div>
+            <div style="color:#00d4ff;font-size:12px;font-weight:700;margin-bottom:3px">الذكاء الاصطناعي ليس طبيباً</div>
+            <div style="color:rgba(255,255,255,.55);font-size:11px;line-height:1.6">تحليلات Gemini AI المقدّمة هي للاسترشاد فقط وقد تحتوي على أخطاء</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final note -->
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;align-items:center;gap:12px">
+        <div style="color:rgba(255,255,255,.35);font-size:11px;line-height:1.7;flex:1">
+          باستخدامك هذا الموقع، تُقرّ بقراءة هذا الإخلاء وفهمه والموافقة على شروطه كاملةً.
+          الموقع غير مسؤول قانونياً عن أي قرار طبي يُتخذ بناءً على محتواه.
+          جميع المعلومات مراجعة من مصادر طبية موثوقة لكنها لا تُعوّض الاستشارة المتخصصة.
+        </div>
+        <div style="text-align:center;flex-shrink:0">
+          <div style="color:#FFD700;font-size:22px;font-weight:900">© 2025</div>
+          <div style="color:rgba(255,255,255,.3);font-size:10px;letter-spacing:2px">MEDICA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-bg" onclick="closeModal()"></div>
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+// ============================================
+// DATA — بيانات الأمراض الكاملة
+// ============================================
+const DISEASES = [
+  // ===== القلب =====
+  {
+    id:'hypertension', cat:'heart', icon:'🫀', emoji:'❤️',
+    name:'ارتفاع ضغط الدم', nameEn:'Hypertension',
+    color:'var(--red)', colorPale:'var(--red-pale)', colorText:'#922B21',
+    severity:3, severityLabel:'متوسط',
+    desc:'حالة مزمنة يكون فيها ضغط الدم في الشرايين مرتفعاً باستمرار، مما يزيد من خطر أمراض القلب والسكتة الدماغية.',
+    symptoms:['صداع شديد','دوخة','ضيق تنفس','ألم صدر','رؤية ضبابية','نزيف أنف'],
+    causes:'التدخين، زيادة الوزن، قلة النشاط البدني، الإفراط في الملح، الإجهاد المزمن',
+    treatment:'تعديل نمط الحياة، أدوية مدرات البول، حاصرات بيتا، مثبطات ACE',
+    prevention:'تقليل الملح، ممارسة الرياضة، الإقلاع عن التدخين، التحكم في الوزن',
+    duration:'حالة مزمنة تحتاج متابعة مستمرة',
+    zones:['chest'],
+    tags:['مزمن','قابل للسيطرة'],
+  tips:['قس ضغطك في نفس الوقت يومياً وسجّله','قلل الملح إلى أقل من 5 غرام يومياً — تحقق من ملصقات الطعام','مارس المشي 30 دقيقة يومياً لخفض الضغط بشكل طبيعي','تجنب القهوة والشاي المركز في أوقات القياس']},
+  {
+    id:'angina', cat:'heart', icon:'💔', emoji:'❤️',
+    name:'الذبحة الصدرية', nameEn:'Angina Pectoris',
+    color:'var(--red)', colorPale:'var(--red-pale)', colorText:'#922B21',
+    severity:4, severityLabel:'خطير',
+    desc:'ألم أو ضغط في الصدر ناتج عن نقص إمداد الدم للقلب، وغالباً ما يظهر عند المجهود البدني أو التوتر.',
+    symptoms:['ألم صدر','ضيق تنفس','ألم الذراع اليسرى','غثيان','تعرق بارد','دوخة'],
+    causes:'تصلب الشرايين، تضيق الشرايين التاجية، مرض السكري، التدخين',
+    treatment:'النترات، أسبرين، حاصرات بيتا، وقد تحتاج لدعامات أو جراحة',
+    prevention:'السيطرة على عوامل الخطر، الإقلاع عن التدخين، التغذية الصحية',
+    duration:'نوبات تستمر 5-15 دقيقة',
+    zones:['chest'],
+    tags:['طارئ','قلبي'],
+    warning:'ألم الصدر الشديد المفاجئ يستدعي الذهاب للطوارئ فوراً!',
+  tips:['احمل معك حبوب النتروغليسرين في كل مكان','توقف عن أي جهد فور الشعور بالألم واجلس مباشرة','تجنب الأكل الثقيل والخروج في البرد الشديد','علّم أهلك أعراض الذبحة وكيفية التصرف']},
+  {
+    id:'arrhythmia', cat:'heart', icon:'💓', emoji:'❤️',
+    name:'اضطراب نظم القلب', nameEn:'Arrhythmia',
+    color:'var(--red)', colorPale:'var(--red-pale)', colorText:'#922B21',
+    severity:3, severityLabel:'متوسط',
+    desc:'تغير في النبضات الكهربائية للقلب مما يجعله ينبض بشكل غير منتظم — سريعاً أو بطيئاً أو متذبذباً.',
+    symptoms:['خفقان','دوخة','إغماء','ضيق تنفس','ألم صدر','إرهاق'],
+    causes:'أمراض القلب، ارتفاع الضغط، السكري، الإفراط في الكافيين، القلق',
+    treatment:'أدوية مضادة للاضطراب، كاثيتر الاجتثاث، أجهزة تنظيم ضربات القلب',
+    prevention:'تجنب الكافيين الزائد، إدارة الضغط النفسي، علاج الأمراض الكامنة',
+    duration:'قد تكون عارضة أو مزمنة',
+    zones:['chest'],
+    tags:['قلبي','نظم'],
+  },
+  {
+    id:'heartfailure', cat:'heart', icon:'🫀', emoji:'❤️',
+    name:'قصور القلب', nameEn:'Heart Failure',
+    color:'var(--red)', colorPale:'var(--red-pale)', colorText:'#922B21',
+    severity:5, severityLabel:'شديد',
+    desc:'حالة يكون فيها القلب غير قادر على ضخ الدم بكمية كافية لتلبية احتياجات الجسم.',
+    symptoms:['ضيق تنفس شديد','تورم الساقين','إرهاق شديد','سعال ليلي','زيادة الوزن المفاجئة'],
+    causes:'نوبة قلبية سابقة، ارتفاع الضغط المزمن، أمراض صمامات القلب',
+    treatment:'مدرات البول، مثبطات ACE، حاصرات بيتا، زراعة القلب في الحالات الشديدة',
+    prevention:'السيطرة على ضغط الدم والسكري، الإقلاع عن التدخين',
+    duration:'حالة مزمنة تحتاج رعاية مستمرة',
+    zones:['chest'],
+    tags:['مزمن','شديد'],
+    warning:'ضيق التنفس الحاد وتورم الساقين المفاجئ يستدعي الطوارئ.',
+  },
+
+  // ===== التنفس =====
+  {
+    id:'asthma', cat:'resp', icon:'🫁', emoji:'🌬️',
+    name:'الربو', nameEn:'Asthma',
+    color:'var(--primary)', colorPale:'var(--primary-pale)', colorText:'#154360',
+    severity:3, severityLabel:'متوسط',
+    desc:'مرض مزمن يسبب التهاباً وتضيقاً في مجاري الهواء، مما يؤدي لصعوبة التنفس والصفير.',
+    symptoms:['ضيق تنفس','صفير صدر','سعال ليلي','ضيق صدر','صعوبة مع المجهود'],
+    causes:'محفزات بيئية (غبار، طلع، دخان)، التوتر، الإنفلونزا، ممارسة الرياضة',
+    treatment:'بخاخات موسعة للشعب الهوائية، كورتيكوستيرويدات استنشاق، خطة رعاية شخصية',
+    prevention:'تجنب المحفزات، الحفاظ على نظافة البيت، اللقاحات السنوية',
+    duration:'مزمن مع نوبات قد تستمر دقائق لساعات',
+    zones:['chest'],
+    tags:['مزمن','تنفسي'],
+  tips:['احمل بخاخ الطوارئ في كل مكان دون استثناء','حدد محفزاتك وابتعد عنها (الغبار، حبوب اللقاح، البرد)','اعمل نظافة عميقة للمنزل أسبوعياً وتخلص من السجاد','تعلم تقنية التنفس بالشفاه المزمومة لإطالة الزفير أثناء النوبة']},
+  {
+    id:'pneumonia', cat:'resp', icon:'🫁', emoji:'🌬️',
+    name:'الالتهاب الرئوي', nameEn:'Pneumonia',
+    color:'var(--primary)', colorPale:'var(--primary-pale)', colorText:'#154360',
+    severity:4, severityLabel:'خطير',
+    desc:'عدوى تصيب أنسجة الرئة وتملأ الحويصلات الهوائية بالسائل أو الصديد.',
+    symptoms:['حمى مرتفعة','سعال بلغم','ضيق تنفس','ألم صدر','قشعريرة','إرهاق شديد'],
+    causes:'بكتيريا (المكورات الرئوية)، فيروسات، فطريات',
+    treatment:'مضادات حيوية، مضادات فيروسية، المستشفى في الحالات الشديدة',
+    prevention:'لقاح الرئوية، لقاح الإنفلونزا، غسل اليدين',
+    duration:'2-3 أسابيع مع العلاج المناسب',
+    zones:['chest'],
+    tags:['بكتيري','خطير'],
+    warning:'إذا كان التنفس صعباً جداً أو الشفاه زرقاء، اذهب للطوارئ فوراً.',
+  },
+  {
+    id:'copd', cat:'resp', icon:'💨', emoji:'🌬️',
+    name:'مرض الانسداد الرئوي المزمن', nameEn:'COPD',
+    color:'var(--primary)', colorPale:'var(--primary-pale)', colorText:'#154360',
+    severity:4, severityLabel:'خطير',
+    desc:'مرض مزمن يسبب انسداداً تدريجياً في تدفق الهواء، ويشمل التهاب القصبات المزمن وانتفاخ الرئة.',
+    symptoms:['ضيق تنفس مزمن','سعال مزمن','بلغم','صفير صدر','إرهاق'],
+    causes:'التدخين هو السبب الرئيسي (85%)، التعرض للغازات والأتربة المهنية',
+    treatment:'الإقلاع عن التدخين، موسعات الشعب، أكسجين، إعادة التأهيل الرئوي',
+    prevention:'الإقلاع عن التدخين، تجنب الملوثات، لقاح الإنفلونزا والرئوية',
+    duration:'مزمن ومتطور',
+    zones:['chest'],
+    tags:['مزمن','تدخين'],
+  },
+  {
+    id:'flu', cat:'resp', icon:'🤧', emoji:'🌡️',
+    name:'الإنفلونزا', nameEn:'Influenza',
+    color:'var(--primary)', colorPale:'var(--primary-pale)', colorText:'#154360',
+    severity:2, severityLabel:'خفيف',
+    desc:'عدوى فيروسية تصيب الجهاز التنفسي وتسبب أعراضاً حادة تشمل الحمى والألم.',
+    symptoms:['حمى مفاجئة','آلام جسم','صداع','إرهاق','سعال','احتقان أنف','قشعريرة'],
+    causes:'فيروس الإنفلونزا A أو B، ينتقل بالهواء والتلامس',
+    treatment:'راحة، سوائل، مسكنات الألم، مضادات فيروسية (أوسيلتاميفير) في الحالات الشديدة',
+    prevention:'لقاح الإنفلونزا السنوي، غسل اليدين، تجنب المخالطة',
+    duration:'7-10 أيام',
+    zones:['head','chest'],
+    tags:['فيروسي','شائع'],
+  tips:['ابقَ في البيت طوال فترة الحمى وحتى 24 ساعة بعد انتهائها','اشرب مرق الدجاج — له خواص مضادة للالتهاب مثبتة علمياً','رطّب الغرفة لتخفيف احتقان الأنف والسعال','اجلس مستقيماً قدر الإمكان — الاستلقاء يزيد احتقان الجيوب الأنفية']},
+
+  // ===== الهضم =====
+  {
+    id:'gerd', cat:'digest', icon:'🔥', emoji:'🫀',
+    name:'الارتجاع المعدي المريئي', nameEn:'GERD',
+    color:'var(--green)', colorPale:'var(--green-pale)', colorText:'#145A32',
+    severity:2, severityLabel:'خفيف',
+    desc:'ارتجاع الحمض من المعدة إلى المريء بشكل متكرر، مسبباً حرقة ومضاعفات على المدى الطويل.',
+    symptoms:['حرقة في الصدر','مذاق حامض','صعوبة البلع','سعال مزمن','بحة صوت'],
+    causes:'ضعف العضلة العاصرة للمريء، السمنة، الحمل، التدخين، بعض الأطعمة',
+    treatment:'مثبطات مضخة البروتون، مضادات الحموضة، تعديل النظام الغذائي',
+    prevention:'تجنب الأطعمة الحارة والدهنية، الأكل قبل النوم بثلاث ساعات، رفع رأس السرير',
+    duration:'مزمن يمكن السيطرة عليه',
+    zones:['chest','abdomen'],
+    tags:['مزمن','هضمي'],
+  },
+  {
+    id:'ibs', cat:'digest', icon:'🤢', emoji:'🫀',
+    name:'القولون العصبي', nameEn:'IBS',
+    color:'var(--green)', colorPale:'var(--green-pale)', colorText:'#145A32',
+    severity:2, severityLabel:'خفيف',
+    desc:'اضطراب وظيفي مزمن في الأمعاء الغليظة يسبب آلاماً متكررة وتغيرات في حركة الأمعاء.',
+    symptoms:['ألم بطن','انتفاخ','إسهال أو إمساك','غازات','غثيان','إرهاق'],
+    causes:'حساسية معوية مفرطة، الإجهاد، عدم انتظام الأكل، عدوى سابقة',
+    treatment:'تعديل الغذاء، إدارة الضغط، مضادات التشنج، بروبيوتيك',
+    prevention:'الأكل المنتظم، شرب الماء، تجنب المحفزات الغذائية، إدارة التوتر',
+    duration:'مزمن مع فترات هدأة',
+    zones:['abdomen'],
+    tags:['مزمن','وظيفي'],
+  },
+  {
+    id:'appendicitis', cat:'digest', icon:'⚠️', emoji:'🫀',
+    name:'التهاب الزائدة الدودية', nameEn:'Appendicitis',
+    color:'var(--green)', colorPale:'var(--green-pale)', colorText:'#145A32',
+    severity:5, severityLabel:'طارئ',
+    desc:'التهاب حاد في الزائدة الدودية يستدعي تدخلاً جراحياً عاجلاً لمنع الانفجار.',
+    symptoms:['ألم حاد أسفل يمين البطن','غثيان','قيء','حمى خفيفة','فقدان الشهية'],
+    causes:'انسداد تجويف الزائدة بالبراز أو البكتيريا',
+    treatment:'استئصال الزائدة جراحياً (عاجل)، مضادات حيوية قبل الجراحة',
+    prevention:'لا توجد وقاية محددة، الألياف الغذائية قد تقلل الخطر',
+    duration:'طارئ جراحي',
+    zones:['abdomen'],
+    tags:['طارئ','جراحي'],
+    warning:'ألم أسفل يمين البطن المتزايد = طوارئ فوراً!',
+  },
+  {
+    id:'ulcer', cat:'digest', icon:'🩺', emoji:'🫀',
+    name:'قرحة المعدة', nameEn:'Peptic Ulcer',
+    color:'var(--green)', colorPale:'var(--green-pale)', colorText:'#145A32',
+    severity:3, severityLabel:'متوسط',
+    desc:'جروح مؤلمة تتكون في بطانة المعدة أو الجزء الأول من الأمعاء الدقيقة.',
+    symptoms:['ألم حارق في الوسط','غثيان','انتفاخ','حرقة','ألم يتحسن أو يزيد بالأكل'],
+    causes:'بكتيريا H. pylori (الأكثر شيوعاً)، الإفراط في مضادات الالتهاب كالأسبرين',
+    treatment:'مضادات حيوية لـ H. pylori، مثبطات مضخة البروتون، تجنب مسببات الأذى',
+    prevention:'الحد من مضادات الالتهاب، علاج H. pylori، تجنب التدخين والكحول',
+    duration:'6-8 أسابيع مع العلاج',
+    zones:['abdomen'],
+    tags:['بكتيري','هضمي'],
+  },
+
+  // ===== عام =====
+  {
+    id:'diabetes2', cat:'general', icon:'💉', emoji:'🌡️',
+    name:'السكري النوع الثاني', nameEn:'Type 2 Diabetes',
+    color:'var(--orange)', colorPale:'var(--orange-pale)', colorText:'#784212',
+    severity:3, severityLabel:'متوسط',
+    desc:'اضطراب مزمن في استقلاب الجلوكوز حيث يكون الجسم غير قادر على استخدام الأنسولين بفاعلية.',
+    symptoms:['عطش زائد','كثرة التبول','إرهاق','تعتيم الرؤية','جروح بطيئة الشفاء','تنميل الأطراف'],
+    causes:'مقاومة الأنسولين، السمنة، قلة النشاط، عوامل وراثية',
+    treatment:'تعديل النمط الغذائي، الرياضة، الميتفورمين، أنسولين في الحالات المتقدمة',
+    prevention:'الحفاظ على وزن صحي، النشاط البدني المنتظم، تقليل السكريات',
+    duration:'مزمن يستدعي إدارة مدى الحياة',
+    zones:['abdomen'],
+    tags:['مزمن','هرموني'],
+  tips:['قس سكرك صباحاً قبل الأكل وسجّله يومياً','تناول وجبات صغيرة كل 3-4 ساعات لاستقرار السكر','امشِ 15 دقيقة بعد كل وجبة — يخفض السكر بشكل فعّال','احتفظ دائماً بحلوى أو عصير لحالات انخفاض السكر المفاجئ']},
+  {
+    id:'anemia', cat:'general', icon:'🩸', emoji:'🌡️',
+    name:'فقر الدم (الأنيميا)', nameEn:'Anemia',
+    color:'var(--orange)', colorPale:'var(--orange-pale)', colorText:'#784212',
+    severity:2, severityLabel:'خفيف',
+    desc:'انخفاض في عدد خلايا الدم الحمراء أو الهيموغلوبين، مما يقلل من قدرة الدم على حمل الأكسجين.',
+    symptoms:['إرهاق شديد','شحوب','ضيق تنفس','دوخة','صداع','برودة الأطراف','خفقان'],
+    causes:'نقص الحديد أو B12 أو حمض الفوليك، نزيف مزمن، أمراض مزمنة',
+    treatment:'مكملات الحديد أو الفيتامينات، علاج السبب الأساسي، نقل الدم في الحالات الشديدة',
+    prevention:'تناول الأطعمة الغنية بالحديد (لحوم، خضروات ورقية)، فحوصات دورية',
+    duration:'يتحسن خلال 3-6 أشهر من العلاج',
+    zones:['chest'],
+    tags:['شائع','تغذوي'],
+  },
+  {
+    id:'cold', cat:'general', icon:'🤧', emoji:'🌡️',
+    name:'نزلة البرد الشائعة', nameEn:'Common Cold',
+    color:'var(--orange)', colorPale:'var(--orange-pale)', colorText:'#784212',
+    severity:1, severityLabel:'بسيط',
+    desc:'عدوى فيروسية شائعة تصيب الجهاز التنفسي العلوي، تنتقل بالتلامس والهواء.',
+    symptoms:['احتقان أنف','سيلان أنف','التهاب حلق','عطس','سعال خفيف','حمى منخفضة'],
+    causes:'فيروسات الرينوفيروس (الأكثر شيوعاً)، كورونا، فيروسات RSV',
+    treatment:'راحة، سوائل وفيرة، مسكنات الألم، محاليل الأنف الملحية',
+    prevention:'غسل اليدين بانتظام، تجنب لمس الوجه، ابتعد عن المرضى',
+    duration:'7-10 أيام',
+    zones:['head'],
+    tags:['فيروسي','شائع'],
+  tips:['اشرب دافئاً كثيراً: ماء، شاي، مرق دجاج — يلين الإفرازات','استنشق بخار الماء الساخن مع قطرات من الإكاليبتوس لفتح الأنف','استرح بشكل كافٍ — الجسم يحتاج طاقة لمحاربة الفيروس','اغسل يديك بعد كل نفطة أو عطسة لتجنب نقل العدوى']},
+  {
+    id:'migraine', cat:'general', icon:'🧠', emoji:'🌡️',
+    name:'الصداع النصفي', nameEn:'Migraine',
+    color:'var(--orange)', colorPale:'var(--orange-pale)', colorText:'#784212',
+    severity:3, severityLabel:'متوسط',
+    desc:'نوع من الصداع الشديد يصيب عادة نصف الرأس، مصحوباً بغثيان وحساسية للضوء والصوت.',
+    symptoms:['صداع نابض','غثيان','قيء','حساسية للضوء','حساسية للصوت','رؤية ضبابية'],
+    causes:'تغيرات هرمونية، التوتر، بعض الأطعمة، قلة النوم، الروائح الشديدة',
+    treatment:'مسكنات الألم، تريبتانات، الراحة في غرفة هادئة مظلمة',
+    prevention:'تحديد المحفزات وتجنبها، نوم منتظم، إدارة التوتر، أدوية وقائية',
+    duration:'4-72 ساعة',
+    zones:['head'],
+    tags:['مزمن','عصبي'],
+  tips:['دوّن الصداع في تطبيق لتحديد المحفزات بدقة','اشرب 2-3 لترات ماء يومياً — الجفاف من أهم المحفزات','نم وأيقظ نفسك في نفس الوقت كل يوم حتى العطل','في بداية الصداع ضع ثلجاً على الرقبة وارقد في غرفة مظلمة هادئة']},
+  {
+    id:'fever', cat:'general', icon:'🌡️', emoji:'🌡️',
+    name:'الحمى', nameEn:'Fever',
+    color:'var(--orange)', colorPale:'var(--orange-pale)', colorText:'#784212',
+    severity:2, severityLabel:'خفيف',
+    desc:'ارتفاع درجة حرارة الجسم فوق 38 درجة مئوية، وهي استجابة طبيعية للجهاز المناعي.',
+    symptoms:['ارتفاع درجة الحرارة','قشعريرة','تعرق','صداع','آلام جسم','فقدان الشهية','إرهاق'],
+    causes:'عدوى بكتيرية أو فيروسية، التهابات، لقاحات، أمراض المناعة الذاتية',
+    treatment:'خافضات الحرارة (باراسيتامول، إيبوبروفين)، سوائل وفيرة، راحة',
+    prevention:'غسل اليدين، التطعيمات، تجنب مخالطة المرضى',
+    duration:'حسب السبب — عادة 3-7 أيام',
+    zones:['head'],
+    tags:['شائع','عرض'],
+    warning:'الحمى فوق 39.5 أو مصحوبة بتصلب الرقبة = طوارئ فوراً.',
+  tips:['اشرب ماءً بارداً أو دافئاً كل ساعة لمنع الجفاف','ضع كمادات دافئة (وليس باردة جداً) على الجبهة والإبطين','ارتدِ ملابس خفيفة وابقَ في غرفة مهواة','اقس الحرارة كل 4 ساعات وسجّلها لإطبائك']},
+
+  // ===== مخ وأعصاب =====
+  {id:'stroke',cat:'neuro',icon:'🧠',emoji:'🧠',name:'السكتة الدماغية',nameEn:'Stroke',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:5,severityLabel:'طارئ جداً',desc:'انقطاع مفاجئ لتدفق الدم إلى جزء من الدماغ مما يسبب موت الخلايا العصبية بسرعة.',symptoms:['شلل مفاجئ في الوجه أو الذراع','صعوبة الكلام','تشوش مفاجئ','صداع مفاجئ شديد','فقدان التوازن','تعتيم الرؤية'],causes:'جلطة دموية أو نزيف دماغي، ارتفاع الضغط، الرجفان الأذيني، السكري',treatment:'العلاج الفوري بمذيبات الجلطة خلال 4.5 ساعة، جراحة في حالات النزيف',prevention:'السيطرة على ضغط الدم والسكري، الإقلاع عن التدخين، أسبرين وقائي',duration:'طارئ — كل دقيقة تحسم النتيجة',zones:['head'],tags:['طارئ','عصبي'],warning:'FAST: وجه — ذراع — كلام — وقت. اتصل بالإسعاف فوراً!',tips:['احفظ رقم الإسعاف في هاتفك بشكل واضح','تعلّم اختبار FAST مع أهلك لاكتشاف السكتة مبكراً','خذ الأدوية المضادة للتخثر في نفس الوقت يومياً بدقة','تجنب التدخين فوراً — يرفع خطر السكتة 2-4 أضعاف']},
+  {id:'epilepsy',cat:'neuro',icon:'⚡',emoji:'🧠',name:'الصرع',nameEn:'Epilepsy',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:3,severityLabel:'متوسط',desc:'اضطراب عصبي مزمن يسبب نوبات متكررة من الشحنات الكهربائية غير المنتظمة في الدماغ.',symptoms:['نوبات تشنجية','فقدان الوعي','تصلب العضلات','ارتباك بعد النوبة','تحديق في الفراغ','حركات لاإرادية'],causes:'إصابات الرأس، التهاب الدماغ، أسباب وراثية، أورام، سكتة دماغية سابقة',treatment:'مضادات الاختلاج، حمية كيتونية في بعض الحالات، جراحة',prevention:'تجنب محفزات النوبات، انتظام الدواء، النوم الكافي',duration:'حالة مزمنة مع نوبات متقطعة',zones:['head'],tags:['مزمن','عصبي'],tips:['سجّل النوبات في يومية خاصة (الوقت، المدة، نوعها)','لا تسبح وحيداً أبداً — تحتاج مرافقاً دائماً في الماء','أخبر أهلك وزملاءك بكيفية التعامل معك أثناء النوبة','النوم الكافي ضروري — الحرمان من النوم من أهم محفزات النوبات']},
+  {id:'alzheimer',cat:'neuro',icon:'🌀',emoji:'🧠',name:'الزهايمر',nameEn:'Alzheimer\'s',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:4,severityLabel:'خطير',desc:'مرض تنكسي عصبي تدريجي يدمر الذاكرة والوظائف المعرفية، وهو أشيع أسباب الخرف.',symptoms:['فقدان الذاكرة القريبة','تكرار الأسئلة','الضياع في أماكن مألوفة','صعوبة حل المشكلات','تغير الشخصية','صعوبة الكلام'],causes:'تراكم بروتين أميلويد في الدماغ، عوامل وراثية وعمرية',treatment:'مثبطات الكولينستراز، ميمانتين، رعاية داعمة',prevention:'النشاط الذهني والبدني، الغذاء الصحي، إدارة الضغط',duration:'تقدمي — سنوات إلى عقود',zones:['head'],tags:['مزمن','تنكسي']},
+  {id:'parkinson',cat:'neuro',icon:'🤲',emoji:'🧠',name:'باركنسون',nameEn:'Parkinson\'s',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:4,severityLabel:'خطير',desc:'مرض عصبي تدريجي يؤثر على الحركة بسبب نقص الدوبامين في الدماغ.',symptoms:['رعشة اليدين في الراحة','تصلب العضلات','بطء الحركة','اضطراب التوازن','تغير الكتابة','صعوبة البلع'],causes:'فقدان خلايا الدماغ المنتجة للدوبامين، عوامل وراثية وبيئية',treatment:'ليفودوبا، محفزات الدوبامين، العلاج الطبيعي، جراحة التحفيز العميق',prevention:'لا وقاية محددة، التمرين المنتظم قد يبطئ التقدم',duration:'مزمن تدريجي',zones:['head'],tags:['مزمن','حركي']},
+  {id:'meningitis',cat:'neuro',icon:'🔴',emoji:'🧠',name:'التهاب السحايا',nameEn:'Meningitis',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:5,severityLabel:'طارئ جداً',desc:'التهاب الأغشية المحيطة بالدماغ والحبل الشوكي، وقد يكون مميتاً في غضون ساعات.',symptoms:['صداع شديد مفاجئ','تصلب الرقبة','حمى مرتفعة','حساسية للضوء','غثيان وقيء','طفح جلدي أحمر'],causes:'بكتيريا المكورات السحائية، فيروسات، فطريات',treatment:'مضادات حيوية فورية في المستشفى، كورتيكوستيرويدات',prevention:'لقاح المكورات السحائية، لقاح الهيموفيليس',duration:'طارئ — علاج فوري ضروري',zones:['head'],tags:['طارئ','عدوى'],warning:'تصلب الرقبة + حمى + صداع شديد = طوارئ فوراً!'},
+
+  // ===== عظام ومفاصل =====
+  {id:'arthritis',cat:'bones',icon:'🦴',emoji:'🦴',name:'التهاب المفاصل الروماتويدي',nameEn:'Rheumatoid Arthritis',color:'#7F8C8D',colorPale:'#F2F3F4',colorText:'#4D5656',severity:3,severityLabel:'متوسط',desc:'مرض مناعي ذاتي يهاجم فيه الجهاز المناعي بطانة المفاصل مسبباً التهاباً وتدميراً تدريجياً.',symptoms:['ألم المفاصل','تورم المفاصل','تيبس صباحي','إرهاق','حمى خفيفة','تشوه المفاصل'],causes:'خلل في المناعة الذاتية، عوامل وراثية وبيئية',treatment:'مضادات الالتهاب، ميثوتريكسات، أدوية بيولوجية، علاج طبيعي',prevention:'الإقلاع عن التدخين، الحفاظ على وزن صحي',duration:'مزمن مع فترات نشاط وهدأة',zones:['legs','arms'],tags:['مناعي','مزمن'],tips:['ضع كمادة دافئة على المفاصل المتيبسة صباحاً لمدة 15 دقيقة قبل الحركة','مارس الرياضة في الماء — تقوّي العضلات دون إجهاد المفاصل','أنقص كل كيلوغرام زائد لأنه يرفع 4 كيلوغرام ضغطاً عن ركبتيك','استخدم الإبريق بكلتا يديك — وزّع الحمل على المفاصل الكبيرة']},
+  {id:'osteoporosis',cat:'bones',icon:'💪',emoji:'🦴',name:'هشاشة العظام',nameEn:'Osteoporosis',color:'#7F8C8D',colorPale:'#F2F3F4',colorText:'#4D5656',severity:3,severityLabel:'متوسط',desc:'حالة يضعف فيها العظم ويصبح هشاً مما يزيد خطر الكسور، خاصة في العمود الفقري والورك.',symptoms:['كسور متكررة','آلام ظهر','انحناء القامة','تقصير الطول','ضعف قبضة اليد'],causes:'نقص الكالسيوم وفيتامين D، انقطاع الطمث، قلة النشاط، التدخين',treatment:'مكملات كالسيوم وD3، بيسفوسفونات، تمارين حمل الأثقال',prevention:'وجبات غنية بالكالسيوم، التعرض للشمس، الرياضة المنتظمة',duration:'مزمن قابل للسيطرة',zones:['legs','chest'],tags:['مزمن','عظمي'],tips:['تناول الكالسيوم في وجبتين صغيرتين لا وجبة كبيرة — الامتصاص أفضل','اتعرض لضوء الشمس المباشر 15 دقيقة يومياً لإنتاج فيتامين D','مارس تمارين حمل الأثقال الخفيفة — تبني كثافة العظام','تجنب الكافيين والتدخين — يعيقان امتصاص الكالسيوم']},
+  {id:'gout',cat:'bones',icon:'🦶',emoji:'🦴',name:'النقرس',nameEn:'Gout',color:'#7F8C8D',colorPale:'#F2F3F4',colorText:'#4D5656',severity:2,severityLabel:'خفيف',desc:'نوع من التهاب المفاصل الحاد يحدث عندما تتراكم بلورات حمض اليوريك في المفصل.',symptoms:['ألم حاد مفاجئ في إبهام القدم','احمرار وتورم','حرارة في المفصل','ألم ليلي شديد'],causes:'ارتفاع حمض اليوريك، الأطعمة الغنية بالبيورين، الكحول، السمنة',treatment:'مضادات الالتهاب، كولشيسين، ألوبيورينول لتقليل حمض اليوريك',prevention:'شرب الماء، تجنب اللحوم الحمراء والمأكولات البحرية، تقليل السكر',duration:'نوبات تستمر 3-10 أيام',zones:['legs'],tags:['نوبي','هضمي']},
+  {id:'slippeddisc',cat:'bones',icon:'🔩',emoji:'🦴',name:'انزلاق الغضروف',nameEn:'Herniated Disc',color:'#7F8C8D',colorPale:'#F2F3F4',colorText:'#4D5656',severity:3,severityLabel:'متوسط',desc:'خروج النواة اللبية للغضروف الفقري من مكانها لتضغط على الأعصاب المجاورة.',symptoms:['ألم ظهر حاد','ألم يمتد للساق (عرق النسا)','تنميل الساق','ضعف العضلات','صعوبة المشي'],causes:'الإجهاد الجسدي، الجلوس الطويل، الوزن الزائد، الشيخوخة',treatment:'علاج طبيعي، مضادات الالتهاب، حقن كورتيزون، جراحة في الحالات الشديدة',prevention:'ممارسة الرياضة، الجلوس الصحيح، رفع الأثقال بالطريقة الصحيحة',duration:'أسابيع إلى أشهر',zones:['chest','legs'],tags:['شائع','عظمي'],tips:['نم على جانبك مع وسادة بين ركبتيك لتخفيف الضغط على العمود','تجنب الجلوس أكثر من 30 دقيقة متواصلة — قف وامشِ قليلاً','عند رفع الأشياء انحنِ من ركبتيك لا من ظهرك دائماً','ضع وسادة قماشية صغيرة خلف أسفل ظهرك عند الجلوس']},
+
+  // ===== جلدية =====
+  {id:'eczema',cat:'skin',icon:'🧴',emoji:'🧴',name:'الإكزيما (التهاب الجلد التأتبي)',nameEn:'Eczema',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:2,severityLabel:'خفيف',desc:'حالة جلدية مزمنة تسبب جفاف الجلد وحكة شديدة والتهاباً متكرراً.',symptoms:['حكة شديدة','احمرار','جفاف الجلد','بثور صغيرة','تشقق الجلد','سماكة الجلد'],causes:'خلل في حاجز الجلد، حساسية، عوامل وراثية، محفزات بيئية',treatment:'مرطبات مكثفة، كريمات الكورتيزون، مثبطات المناعة، تجنب المحفزات',prevention:'الترطيب المنتظم، تجنب الصابون القاسي، ارتداء ملابس قطنية',duration:'مزمن مع فترات تحسن وتدهور',zones:['legs','arms'],tags:['مزمن','حساسية'],tips:['بلّل جسمك قبل 3 دقائق من وضع المرطب — يحبس الرطوبة أكثر','ارتدِ قفازات قطنية تحت القفازات المطاطية عند التنظيف','استحم بماء فاتر لا ساخن وجفّف بالتربيت لا الحك','غيّر منظف الغسيل لمنظف لطيف خالٍ من العطور والصبغات']},
+  {id:'psoriasis',cat:'skin',icon:'🔴',emoji:'🧴',name:'الصدفية',nameEn:'Psoriasis',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:3,severityLabel:'متوسط',desc:'مرض مناعي ذاتي يسرع دورة حياة خلايا الجلد مسبباً تراكمها وتكوين لويحات حمراء.',symptoms:['لويحات حمراء مغطاة بقشور فضية','حكة وحرق','جفاف الجلد','تشقق ونزيف','ألم المفاصل في بعض الحالات'],causes:'خلل مناعي ذاتي، عوامل وراثية، محفزات (ضغط، عدوى، دواء)',treatment:'كريمات موضعية، علاج بالضوء فوق البنفسجي، أدوية بيولوجية',prevention:'إدارة التوتر، ترطيب الجلد، تجنب الكحول والتدخين',duration:'مزمن مع نوبات',zones:['legs','arms'],tags:['مناعي','مزمن']},
+  {id:'acne',cat:'skin',icon:'😣',emoji:'🧴',name:'حب الشباب',nameEn:'Acne',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:1,severityLabel:'بسيط',desc:'حالة جلدية شائعة تنشأ عند انسداد بصيلات الشعر بالزيت والخلايا الميتة.',symptoms:['بثور ورؤوس سوداء','بثور مؤلمة','احمرار','ندوب بعد الشفاء','دهنية الجلد'],causes:'التغيرات الهرمونية، الإفراط في إنتاج الزيت، البكتيريا، الوراثة',treatment:'غسول بنزويل بيروكسيد، ريتينويدات، مضادات حيوية، أيزوتريتينوين',prevention:'تنظيف الوجه مرتين يومياً، تجنب الضغط على البثور، غذاء متوازن',duration:'أشهر إلى سنوات',zones:['head'],tags:['شائع','هرموني']},
+  {id:'urticaria',cat:'skin',icon:'🔴',emoji:'🧴',name:'الشرى (Urticaria)',nameEn:'Urticaria',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:2,severityLabel:'خفيف',desc:'حساسية جلدية تسبب ظهور بقع حمراء مرتفعة وحكة شديدة فجأة على الجلد.',symptoms:['بقع حمراء مرتفعة','حكة شديدة','تورم','انتشار سريع','حرقة','أحياناً ضيق تنفس'],causes:'حساسية الطعام أو الدواء، لسعات الحشرات، العدوى، الضغط',treatment:'مضادات الهستامين، كورتيزون في الحالات الشديدة، تجنب المسببات',prevention:'تحديد المحفزات وتجنبها',duration:'ساعات إلى أيام',zones:['chest','arms'],tags:['حساسية','حاد'],warning:'إذا صاحب الشرى ضيق تنفس أو تورم الحلق = طوارئ فوراً!'},
+
+  // ===== كلى وبول =====
+  {id:'kidneystones',cat:'kidney',icon:'🫘',emoji:'🫘',name:'حصى الكلى',nameEn:'Kidney Stones',color:'#16A085',colorPale:'#E8F8F5',colorText:'#0E6655',severity:3,severityLabel:'متوسط',desc:'تكوينات صلبة من المعادن والأملاح داخل الكلى تسبب ألماً شديداً عند مرورها.',symptoms:['ألم حاد في الظهر والجانب','ألم ينتشر للبطن السفلي','بول دموي','غثيان وقيء','حمى مع قشعريرة','حرقة التبول'],causes:'قلة شرب الماء، تركيز الأملاح في البول، وراثة، بعض الأدوية',treatment:'شرب الماء الكثير، مسكنات الألم، تفتيت الحصى بالموجات، جراحة',prevention:'شرب 2-3 لترات ماء يومياً، تقليل الملح والبروتين الزائد',duration:'أيام إلى أسابيع للعبور التلقائي',zones:['abdomen'],tags:['شائع','مؤلم']},
+  {id:'uti',cat:'kidney',icon:'💧',emoji:'🫘',name:'التهاب المسالك البولية',nameEn:'UTI',color:'#16A085',colorPale:'#E8F8F5',colorText:'#0E6655',severity:2,severityLabel:'خفيف',desc:'عدوى بكتيرية تصيب أي جزء من الجهاز البولي — الكلى أو الحالبين أو المثانة أو الإحليل.',symptoms:['حرقة عند التبول','كثرة التبول','ألم في البطن السفلي','بول عكر أو دموي','رائحة البول القوية','حمى وقشعريرة مع العدوى الشديدة'],causes:'بكتيريا E. coli الأكثر شيوعاً، التهاب المثانة، قسطرة بولية',treatment:'مضادات حيوية، شرب الماء الكثير، مسكنات البول',prevention:'شرب الماء الكافي، التبول بعد العلاقة، تجنب مهيجات المنطقة',duration:'3-7 أيام مع العلاج',zones:['abdomen'],tags:['بكتيري','شائع']},
+  {id:'ckd',cat:'kidney',icon:'🫘',emoji:'🫘',name:'الفشل الكلوي المزمن',nameEn:'Chronic Kidney Disease',color:'#16A085',colorPale:'#E8F8F5',colorText:'#0E6655',severity:4,severityLabel:'خطير',desc:'فقدان تدريجي لوظيفة الكلى على مدى أشهر أو سنوات، وقد يصل لمرحلة الغسيل الكلوي.',symptoms:['إرهاق شديد','تورم الساقين والقدمين','بول أقل من المعتاد','غثيان','فقدان الشهية','حكة عامة','ارتفاع ضغط الدم'],causes:'السكري والضغط هما الأسباب الأكثر شيوعاً، التهاب الكلى، عوامل وراثية',treatment:'السيطرة على السبب الأساسي، حمية خاصة، غسيل كلوي، زراعة كلى',prevention:'السيطرة على السكري والضغط، شرب الماء، تجنب مسكنات الألم الزائدة',duration:'مزمن تدريجي',zones:['abdomen'],tags:['مزمن','خطير']},
+
+  // ===== عيون =====
+  {id:'glaucoma',cat:'eye',icon:'👁️',emoji:'👁️',name:'الجلوكوما (المياه الزرقاء)',nameEn:'Glaucoma',color:'#2980B9',colorPale:'#EBF5FB',colorText:'#1A5276',severity:4,severityLabel:'خطير',desc:'مجموعة أمراض تتلف العصب البصري غالباً بسبب ارتفاع ضغط العين، وقد تؤدي للعمى.',symptoms:['فقدان تدريجي للرؤية الجانبية','رؤية هالات حول الأضواء','ألم في العين','احمرار العين','صداع','رؤية ضبابية'],causes:'ارتفاع ضغط العين، ضعف تصريف السائل، عوامل وراثية',treatment:'قطرات خافضة لضغط العين، ليزر، جراحة',prevention:'فحص العيون الدوري خاصة بعد 40 سنة، علاج الضغط المرتفع مبكراً',duration:'مزمن تدريجي — لا يمكن استعادة الرؤية الضائعة',zones:['head'],tags:['مزمن','خطير'],warning:'الجلوكوما الحادة مع ألم شديد وغثيان = طوارئ لإنقاذ البصر!',tips:['اقطر دواءك في نفس الوقت يومياً بدون تفويت — لا مجال للنسيان','تجنب الوقوف على رأسك أو رفع الأشياء الثقيلة جداً','اخبر طبيبك بكل دواء تأخذه — بعضها يرفع ضغط العين','افحص ضغط عيناك كل 3 أشهر ولا تنتظر للمراجعة السنوية']},
+  {id:'cataract',cat:'eye',icon:'🔵',emoji:'👁️',name:'إعتام عدسة العين (المياه البيضاء)',nameEn:'Cataract',color:'#2980B9',colorPale:'#EBF5FB',colorText:'#1A5276',severity:2,severityLabel:'خفيف',desc:'تعكر العدسة الشفافة للعين مما يسبب رؤية ضبابية تدريجية، وهو أشيع أسباب العمى القابل للشفاء.',symptoms:['رؤية ضبابية','حساسية مفرطة للضوء','رؤية هالات','رؤية مزدوجة','تغير مستمر في وصفة النظارات','اصفرار الألوان'],causes:'الشيخوخة (الأكثر شيوعاً)، السكري، التعرض لأشعة UV، إصابات العين',treatment:'جراحة استبدال العدسة (ناجحة في 95% من الحالات)',prevention:'نظارات شمسية بحماية UV، السيطرة على السكري، تجنب التدخين',duration:'تدريجي على سنوات',zones:['head'],tags:['شيخوخة','قابل للعلاج']},
+  {id:'conjunctivitis',cat:'eye',icon:'👁️',emoji:'👁️',name:'التهاب الملتحمة (العين الوردية)',nameEn:'Conjunctivitis',color:'#2980B9',colorPale:'#EBF5FB',colorText:'#1A5276',severity:1,severityLabel:'بسيط',desc:'التهاب يصيب الغشاء الشفاف المبطن لجفن العين وبياض العين.',symptoms:['احمرار العين','إفرازات العين','حكة وحرق','تورم الجفون','حساسية للضوء','دموع زائدة'],causes:'فيروسات (الأكثر شيوعاً)، بكتيريا، حساسية، مواد كيميائية',treatment:'قطرات مضادة حيوية (للبكتيري)، مضادات الهستامين (للحساسية)، كمادات باردة',prevention:'غسل اليدين، عدم مشاركة المناشف، تجنب لمس العيون',duration:'5-14 يوماً',zones:['head'],tags:['عدوى','شائع']},
+
+  // ===== غدد وهرمونات =====
+  {id:'hypothyroid',cat:'endo',icon:'🦋',emoji:'⚗️',name:'قصور الغدة الدرقية',nameEn:'Hypothyroidism',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:2,severityLabel:'خفيف',desc:'حالة لا تنتج فيها الغدة الدرقية ما يكفي من الهرمونات، مما يبطئ عمليات التمثيل الغذائي.',symptoms:['إرهاق وتعب','زيادة وزن','برودة مفرطة','إمساك','جفاف الجلد','تساقط الشعر','بطء ضربات القلب','اكتئاب'],causes:'مرض هاشيموتو (مناعي)، جراحة الغدة، العلاج الإشعاعي',treatment:'هرمون الغدة الاصطناعي (ليفوثيروكسين) يومياً',prevention:'فحص مستوى الهرمون بانتظام، مراقبة اليود في الغذاء',duration:'مزمن يحتاج علاجاً مدى الحياة',zones:['neck'],tags:['هرموني','مزمن'],tips:['خذ دواءك في الصباح على معدة فارغة وانتظر 30 دقيقة قبل الأكل','لا تأخذ الكالسيوم أو الحديد مع دواء الغدة — يقلل الامتصاص','الإمساك شائع مع قصور الغدة — زد الألياف والماء في نظامك','افحص وظائف الغدة كل 6 أشهر حتى مع الاستقرار']},
+  {id:'hyperthyroid',cat:'endo',icon:'🦋',emoji:'⚗️',name:'فرط نشاط الغدة الدرقية',nameEn:'Hyperthyroidism',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'إنتاج الغدة الدرقية لكميات زائدة من الهرمون مما يسرع جميع عمليات الجسم.',symptoms:['فقدان وزن رغم الأكل الجيد','سرعة ضربات القلب','عصبية وقلق','تعرق زائد','رعشة اليدين','صعوبة النوم','بروز العينين'],causes:'مرض غريفز (مناعي)، عقيدات الغدة الدرقية، التهاب الغدة',treatment:'أدوية مضادة للغدة، اليود المشع، جراحة استئصال الغدة',prevention:'لا وقاية محددة، فحص دوري مبكر',duration:'قابل للعلاج في معظم الحالات',zones:['neck'],tags:['هرموني','مناعي']},
+  {id:'diabetes1',cat:'endo',icon:'💉',emoji:'⚗️',name:'السكري النوع الأول',nameEn:'Type 1 Diabetes',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:4,severityLabel:'خطير',desc:'مرض مناعي ذاتي يهاجم خلايا بيتا في البنكرياس فتتوقف عن إنتاج الأنسولين كلياً.',symptoms:['عطش شديد مفاجئ','كثرة التبول','فقدان وزن سريع','إرهاق','ضبابية الرؤية','رائحة فم حلوة','غثيان وقيء'],causes:'هجوم الجهاز المناعي على خلايا البنكرياس، عوامل وراثية وبيئية',treatment:'أنسولين بشكل دائم، مراقبة السكر، حمية منتظمة',prevention:'لا وقاية منه حالياً — أبحاث جارية',duration:'مزمن مدى الحياة',zones:['abdomen'],tags:['مناعي','مزمن'],warning:'انخفاض السكر الشديد (أقل من 70) = طوارئ، اعطِ سكراً فوراً!',tips:['احمل دائماً قطعة حلوى أو عصير لحالات انخفاض السكر المفاجئ','اغسل يديك قبل قياس السكر — الطعام على الأصابع يعطي قراءات خاطئة','ضع موضع الحقن في أماكن مختلفة لتجنب تصلب الجلد','اهتم بقدميك يومياً — السكري يضعف الإحساس بالجروح']},
+  {id:'obesity',cat:'endo',icon:'⚖️',emoji:'⚗️',name:'السمنة المرضية',nameEn:'Obesity',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'تراكم مفرط للدهون في الجسم يصل إلى حد يؤثر سلباً على الصحة، BMI أكثر من 30.',symptoms:['زيادة الوزن','ضيق تنفس مع المجهود','آلام الظهر والمفاصل','إرهاق','تعرق مفرط','توقف التنفس أثناء النوم'],causes:'عدم التوازن بين السعرات المتناولة والمصروفة، عوامل وراثية وهرمونية',treatment:'تعديل الغذاء، زيادة النشاط، أدوية، جراحة السمنة',prevention:'نمط حياة صحي منذ الطفولة، الحد من الوجبات السريعة',duration:'حالة مزمنة تحتاج تغيير جذري',zones:['abdomen','chest'],tags:['مزمن','نمط حياة']},
+  // ===== أمراض إضافية — قلب =====
+  {id:'arrhythmia',cat:'heart',icon:'💓',emoji:'❤️',name:'اضطراب نظم القلب',nameEn:'Arrhythmia',color:'var(--red)',colorPale:'var(--red-pale)',colorText:'#922B21',severity:4,severityLabel:'خطير',desc:'اضطراب في النظم الكهربائي للقلب يجعله يدق بشكل غير منتظم — سريعاً جداً أو بطيئاً جداً أو بنمط فوضوي.',symptoms:['خفقان مفاجئ','دوخة وإغماء','ضيق تنفس مفاجئ','ألم صدر','تعب شديد','ضربات قلب غير منتظمة'],causes:'أمراض القلب، ارتفاع الضغط، الكافيين الزائد، التدخين، الإجهاد الشديد',treatment:'أدوية مضادة للاضطراب، مقوّم نظم القلب، الاستئصال بالقسطرة',prevention:'تجنب الكافيين والكحول، قياس الضغط بانتظام، علاج أمراض القلب المزمنة',duration:'مزمن أو نوبي حسب النوع',zones:['chest'],tags:['طارئ','قلبي'],warning:'أي اضطراب مفاجئ في ضربات القلب مع إغماء = طوارئ فوراً',tips:['ابتعد عن الكافيين والمشروبات المنبهة','تعلم تقنيات التنفس العميق لتهدئة نظم القلب','احمل سجل ضربات قلبك اليومي لإطبائك','تجنب الإجهاد المفاجئ والتمارين الشديدة بدون إحماء']},
+  {id:'heartfailure',cat:'heart',icon:'🫀',emoji:'❤️',name:'فشل القلب الاحتقاني',nameEn:'Heart Failure',color:'var(--red)',colorPale:'var(--red-pale)',colorText:'#922B21',severity:5,severityLabel:'خطير جداً',desc:'حالة مزمنة لا يستطيع فيها القلب ضخ الدم بكفاءة كافية لتلبية احتياجات الجسم.',symptoms:['ضيق تنفس عند الاستلقاء','تورم الكاحلين والساقين','إرهاق شديد حتى مع الراحة','زيادة وزن مفاجئة','كثرة التبول ليلاً','سعال مزمن'],causes:'أمراض القلب التاجية، ارتفاع الضغط، اعتلال عضلة القلب، أمراض الصمامات',treatment:'مدرات البول، مثبطات ACE، حاصرات بيتا، أجهزة القلب المساعدة',prevention:'السيطرة على الضغط والسكري، ممارسة الرياضة، الإقلاع عن التدخين',duration:'مزمن يحتاج رعاية طويلة الأمد',zones:['chest'],tags:['مزمن','خطير'],warning:'ضيق التنفس المفاجئ الشديد مع زيادة وزن سريعة = طوارئ',tips:['قيس وزنك يومياً وأبلغ طبيبك عن أي زيادة مفاجئة تزيد عن كيلوغرامين','قلل ملح الطعام إلى أقل من 2 غرام يومياً','ارفع رأس سريرك قليلاً لتسهيل التنفس أثناء النوم','سجّل تورم قدميك يومياً وقارن بين الصباح والمساء']},
+
+  // ===== أمراض تنفسية إضافية =====
+  {id:'tb',cat:'resp',icon:'🫁',emoji:'🫁',name:'السل الرئوي',nameEn:'Tuberculosis',color:'var(--primary)',colorPale:'var(--primary-pale)',colorText:'#1A5276',severity:4,severityLabel:'خطير',desc:'عدوى بكتيرية تصيب الرئتين بشكل رئيسي وتنتشر عبر الهواء. تعد من أكثر الأمراض المعدية انتشاراً عالمياً.',symptoms:['سعال مستمر أكثر من 3 أسابيع','سعال دموي','حمى خفيفة مسائية','تعرق ليلي شديد','فقدان وزن غير مبرر','إرهاق مزمن','ألم صدر عند التنفس'],causes:'بكتيريا المتفطرة السلية، ضعف المناعة، الاكتظاظ، سوء التغذية',treatment:'المضادات الحيوية لمدة 6 أشهر على الأقل، الالتزام الكامل بالعلاج',prevention:'لقاح BCG، تحسين التهوية، عزل المصابين، الكشف المبكر',duration:'6-9 أشهر علاج مع شفاء كامل عند الالتزام',zones:['chest'],tags:['معدٍ','بكتيري'],warning:'لا تتوقف عن الدواء حتى لو تحسنت — الانقطاع يسبب مقاومة للمضادات',tips:['التزم بجدول الدواء بدقة ولا تفوّت جرعة واحدة','غطِّ فمك دائماً عند السعال أو العطاس','احرص على تهوية جيدة في الغرفة','تناول طعاماً غنياً بالبروتين لدعم المناعة والتعافي']},
+  {id:'pleural_effusion',cat:'resp',icon:'💧',emoji:'🫁',name:'الانصباب الجنبي',nameEn:'Pleural Effusion',color:'var(--primary)',colorPale:'var(--primary-pale)',colorText:'#1A5276',severity:3,severityLabel:'متوسط',desc:'تراكم سائل بين طبقتي غشاء الجنب المحيط بالرئتين مما يسبب ضغطاً على الرئة.',symptoms:['ضيق تنفس متصاعد','ألم صدر عند التنفس العميق','سعال جاف','ضربات قلب سريعة','حمى أحياناً'],causes:'التهاب رئوي، فشل القلب، السرطان، أمراض المناعة الذاتية',treatment:'تصريف السائل بالإبرة، علاج السبب الأساسي، مضادات حيوية',prevention:'علاج الأمراض المسببة مبكراً',duration:'أسابيع إلى أشهر حسب السبب',zones:['chest'],tags:['تنفسي','يحتاج طبيباً'],tips:['نم على الجانب المصاب لتخفيف الضغط','تجنب المجهود البدني الشديد أثناء العلاج','اشرب ما لا يقل عن 8 أكواب ماء يومياً','مارس تمارين التنفس العميق بإشراف طبيبك']},
+
+  // ===== هضمي إضافي =====
+  {id:'ibs',cat:'digest',icon:'🫃',emoji:'🫀',name:'القولون العصبي',nameEn:'Irritable Bowel Syndrome',color:'var(--green)',colorPale:'var(--green-pale)',colorText:'#1A5E34',severity:2,severityLabel:'خفيف',desc:'اضطراب وظيفي شائع في الأمعاء الغليظة يسبب ألماً متكرراً وتغيراً في عادات الإخراج دون وجود تلف عضوي.',symptoms:['ألم بطن يتحسن بعد التبرز','انتفاخ متكرر','إسهال أو إمساك أو تناوبهما','غازات زائدة','إحساس بعدم اكتمال التبرز','مخاط في البراز'],causes:'حساسية الأمعاء للتوتر، عدوى معوية سابقة، اضطراب حركة الأمعاء',treatment:'تعديل الغذاء، إدارة التوتر، مضادات التشنج، مسهلات أو مثبطات الإسهال',prevention:'تجنب الأطعمة المحفزة، تقليل التوتر، الأكل بانتظام',duration:'مزمن مع فترات تحسن وتدهور',zones:['abdomen'],tags:['مزمن','وظيفي'],tips:['دوّن يومية الطعام لتحديد الأطعمة المحفزة','تناول وجباتك في أوقات منتظمة ولا تتخطى وجبات','مارس اليوغا أو التأمل لتقليل التوتر المرتبط بالنوبات','احرص على الألياف القابلة للذوبان مثل الشوفان والخضروات المطبوخة']},
+  {id:'fatty_liver',cat:'digest',icon:'🟡',emoji:'🫀',name:'الكبد الدهني',nameEn:'Fatty Liver Disease',color:'var(--green)',colorPale:'var(--green-pale)',colorText:'#1A5E34',severity:3,severityLabel:'متوسط',desc:'تراكم الدهون في خلايا الكبد بنسبة تتجاوز 5% من وزنه، وهو من أكثر أمراض الكبد انتشاراً.',symptoms:['إرهاق وتعب','ألم خفيف أسفل الضلع الأيمن','انتفاخ البطن','اصفرار جلد خفيف أحياناً','فقدان شهية'],causes:'السمنة، السكري، الكوليسترول المرتفع، الكحول، بعض الأدوية',treatment:'إنقاص الوزن، تعديل الغذاء، علاج السبب الأساسي، الرياضة المنتظمة',prevention:'الحفاظ على وزن صحي، تجنب الكحول، الإقلاع عن الأطعمة الدهنية',duration:'قابل للعكس في المراحل الأولى عند تغيير نمط الحياة',zones:['abdomen'],tags:['مزمن','قابل للعكس'],tips:['أنقص 7-10% من وزنك لتحسين وظائف الكبد بشكل ملحوظ','تجنب السكريات المضافة والمشروبات الغازية نهائياً','مارس 150 دقيقة من المشي أسبوعياً على الأقل','تناول القهوة بدون سكر — الدراسات أثبتت دورها في حماية الكبد']},
+  {id:'gallstones',cat:'digest',icon:'🟤',emoji:'🫀',name:'حصى المرارة',nameEn:'Gallstones',color:'var(--green)',colorPale:'var(--green-pale)',colorText:'#1A5E34',severity:3,severityLabel:'متوسط',desc:'تكتلات صلبة تتشكل داخل المرارة من الكوليسترول أو الصفراء، قد تسد قنوات الصفراء.',symptoms:['ألم حاد مفاجئ أعلى البطن الأيمن','ألم يمتد للظهر والكتف الأيمن','غثيان وقيء بعد الأكل الدهني','اصفرار العينين والجلد','حمى مع قشعريرة'],causes:'ارتفاع الكوليسترول، السمنة، الحمل، فقدان الوزن السريع',treatment:'جراحة استئصال المرارة (بالمنظار)، حل الحصى بالأدوية أو الموجات',prevention:'تجنب الأطعمة الدهنية، إنقاص الوزن ببطء، الحفاظ على وزن صحي',duration:'النوبة تستمر ساعات، العلاج الجراحي دائم',zones:['abdomen'],tags:['شائع','قابل للعلاج'],warning:'ألم شديد مع اصفرار وحمى = التهاب حاد يستدعي طوارئ',tips:['قلل الأطعمة الدهنية والمقلية بشكل كبير','تناول 5-6 وجبات صغيرة بدل 3 كبيرة لتقليل الضغط على المرارة','اشرب ما لا يقل عن 8 أكواب ماء يومياً','لا تجوّع نفسك — الصيام الطويل يزيد من خطر تكوّن الحصى']},
+
+  // ===== عصبي إضافي =====
+  {id:'anxiety',cat:'neuro',icon:'😰',emoji:'🧠',name:'اضطراب القلق العام',nameEn:'Generalized Anxiety Disorder',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:2,severityLabel:'خفيف',desc:'حالة نفسية تتميز بقلق مستمر ومفرط حول أمور حياتية مختلفة يصعب السيطرة عليه.',symptoms:['قلق ومخاوف مستمرة','توتر عضلي','صعوبة التركيز','اضطراب النوم','إرهاق','سرعة التهيج','أعراض جسدية كالصداع والغثيان'],causes:'عوامل وراثية، ضغوط الحياة، اختلالات كيميائية في الدماغ، أحداث صادمة',treatment:'العلاج المعرفي السلوكي، أدوية مضادة للقلق، تقنيات الاسترخاء',prevention:'إدارة التوتر، النوم الكافي، الرياضة المنتظمة، الدعم الاجتماعي',duration:'مزمن لكن قابل للسيطرة بشكل كبير',zones:['head'],tags:['نفسي','مزمن'],tips:['مارس تمرين التنفس 4-7-8: استنشق 4 ثواني، احبس 7، أخرج 8','دوّن أفكارك القلقة وحللها بموضوعية على الورق','قلل الكافيين خاصة بعد الظهر — يزيد القلق بشكل مثبت','حدد وقتاً محدداً للقلق (15 دقيقة يومياً) وابعد عنه باقي الوقت']},
+  {id:'depression',cat:'neuro',icon:'🌧️',emoji:'🧠',name:'الاكتئاب الاكلينيكي',nameEn:'Major Depressive Disorder',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:3,severityLabel:'متوسط',desc:'اضطراب مزاجي يتميز بحزن عميق ومستمر وفقدان الاهتمام بالأنشطة، يؤثر على الوظائف اليومية.',symptoms:['حزن أو فراغ مستمر لأسبوعين+','فقدان الاهتمام بأنشطة كانت ممتعة','تغير الشهية والوزن','اضطراب النوم (أرق أو نوم زائد)','إرهاق وفقدان الطاقة','صعوبة التركيز والتذكر','أفكار عن عدم الجدوى أو الموت'],causes:'عوامل وراثية، اختلال النواقل العصبية، ضغوط الحياة، أحداث مؤلمة',treatment:'العلاج النفسي المعرفي، مضادات الاكتئاب، تعديل نمط الحياة',prevention:'الدعم الاجتماعي، الرياضة، النوم المنتظم، التدخل المبكر',duration:'نوبات تستمر أسابيع لأشهر، قابل للعلاج',zones:['head'],tags:['نفسي','قابل للعلاج'],warning:'أي أفكار عن إيذاء النفس = اتصل بخط دعم الصحة النفسية فوراً',tips:['اخرج من المنزل ولو 15 دقيقة للضوء الطبيعي يومياً — يرفع السيروتونين','التزم بوقت نوم واستيقاظ ثابت حتى أيام الراحة','تواصل مع شخص واحد تثق به يومياً حتى لو برسالة قصيرة','الرياضة الخفيفة كالمشي فعّالة مثل بعض أدوية الاكتئاب في الحالات المتوسطة']},
+
+  // ===== جلدية إضافية =====
+  {id:'vitiligo',cat:'skin',icon:'🤍',emoji:'🧴',name:'البهاق',nameEn:'Vitiligo',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:1,severityLabel:'بسيط',desc:'مرض مناعي يفقد فيه الجلد لونه في مناطق محددة بسبب تدمير الجهاز المناعي لخلايا الميلانين.',symptoms:['بقع بيضاء على الجلد','شيب مبكر للشعر أو الحواجب','تغير لون الشفاه أو الأغشية المخاطية'],causes:'خلل المناعة الذاتية، عوامل وراثية، إجهاد نفسي، إصابة جلدية',treatment:'كريمات كورتيكوستيرويد، علاج بالضوء فوق البنفسجي، أدوية مثبطة للمناعة',prevention:'لا وقاية محددة، تجنب إجهاد الجلد والحروق',duration:'مزمن ومتفاوت — قد يستقر أو يتوسع',zones:['legs','arms'],tags:['مناعي','جلدي'],tips:['استخدم واقي الشمس SPF 50+ على المناطق المصابة دائماً لأنها أكثر حساسية للحرق','تجنب الاحتكاك الشديد بالجلد المصاب','تحدث مع طبيب نفسي إذا أثر المرض على ثقتك بنفسك — هذا طبيعي','بعض حالات البهاق تستجيب جيداً للعلاج بالليزر الإكسايمر']},
+  {id:'rosacea',cat:'skin',icon:'🌹',emoji:'🧴',name:'الوردية (Rosacea)',nameEn:'Rosacea',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:2,severityLabel:'خفيف',desc:'مرض جلدي مزمن يصيب الوجه ويسبب احمراراً دائماً وأوعية ظاهرة وأحياناً حبوباً.',symptoms:['احمرار مستمر في الخدين والأنف','أوعية دموية ظاهرة على الوجه','حبوب وبثور حمراء','إحساس بالحرق والوخز','حساسية مفرطة للمنتجات'],causes:'عوامل وراثية، حساسية لعث الجلد، اضطراب وعائي، محفزات بيئية',treatment:'المضادات الحيوية الموضعية، كريمات مضادة للالتهاب، الليزر',prevention:'تحديد المحفزات وتجنبها، حماية من الشمس والبرد',duration:'مزمن يحتاج إدارة مستمرة',zones:['head'],tags:['مزمن','جلدي'],tips:['سجّل المحفزات: الشمس الحارة، الكحول، الطعام الحار — وتجنبها','استخدم غسول الوجه اللطيف بدرجة حرارة فاترة لا ساخنة ولا بارد','واقي الشمس يومياً ضروري حتى في الأيام الغائمة','تجنب المنتجات التي تحتوي على الكحول أو العطور القوية']},
+
+  // ===== كلى إضافية =====
+  {id:'nephrotic',cat:'kidney',icon:'🫘',emoji:'🫘',name:'المتلازمة الكلوية',nameEn:'Nephrotic Syndrome',color:'#16A085',colorPale:'#E8F8F5',colorText:'#0E6655',severity:4,severityLabel:'خطير',desc:'اضطراب كلوي يتسم بفقدان كميات كبيرة من البروتين في البول مما يسبب انتفاخاً وتغيرات دموية.',symptoms:['انتفاخ شديد حول العينين صباحاً','تورم الساقين والقدمين','بول رغوي','فقدان شهية','إرهاق شديد','ارتفاع ضغط الدم'],causes:'التهاب الكبيبات، السكري، الذئبة الحمراء، بعض الأدوية',treatment:'كورتيكوستيرويدات، مثبطات المناعة، أدوية ضغط الدم، حمية قليلة الملح',prevention:'علاج الأمراض المسببة، تجنب مسكنات الألم المفرطة',duration:'أسابيع إلى أشهر، بعض الحالات مزمنة',zones:['abdomen'],tags:['كلوي','خطير'],tips:['قلل الملح بشكل صارم لتقليل الانتفاخ','ارفع قدميك فوق مستوى القلب عند الاستلقاء لتقليل التورم','قيس وزنك وضغطك يومياً وسجّلهما','تجنب مسكنات الألم من نوع NSAIDs كالبروفين تماماً']},
+
+  // ===== عيون إضافية =====
+  {id:'dry_eye',cat:'eye',icon:'💧',emoji:'👁️',name:'جفاف العيون',nameEn:'Dry Eye Disease',color:'#2980B9',colorPale:'#EBF5FB',colorText:'#1A5276',severity:2,severityLabel:'خفيف',desc:'حالة شائعة تنتج فيها غدد الدمع كمية غير كافية من الدموع أو دموع منخفضة الجودة.',symptoms:['إحساس بالحرق والرمل في العينين','احمرار مستمر','حساسية للضوء','رؤية متقطعة تتحسن بالطرف','إفراز مخاطي','تعب بصري عند القراءة'],causes:'التقدم في السن، استخدام الشاشات الطويل، تكيّف الهواء، بعض الأدوية',treatment:'قطرات الدموع الاصطناعية، سدادات نقاط الدمع، أوميغا 3',prevention:'تقليل وقت الشاشات، قاعدة 20-20-20، رطوبة كافية في الغرفة',duration:'مزمن يحتاج إدارة يومية',zones:['head'],tags:['شائع','مزمن'],tips:['طبّق قاعدة 20-20-20: كل 20 دقيقة انظر لشيء على بعد 20 قدم لمدة 20 ثانية','ضع جهاز ترطيب هواء في غرفة العمل أو النوم','لا تنسَ الطرف الكافي أثناء العمل على الحاسوب — ننسى 80% من الطرف!','ضع بذور الكتان أو زيت السمك في طعامك — الأوميغا 3 يحسن جودة الدموع']},
+
+  // ===== غدد إضافية =====
+  {id:'pcos',cat:'endo',icon:'🔵',emoji:'⚗️',name:'متلازمة تكيس المبايض',nameEn:'Polycystic Ovary Syndrome',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'اضطراب هرموني شائع يصيب النساء في سن الإنجاب، يتميز بخلل في الهرمونات وأكياس صغيرة في المبايض.',symptoms:['اضطراب الدورة الشهرية أو انقطاعها','زيادة وزن خاصة في منطقة البطن','شعر زائد في الوجه والجسم','حب شباب مستمر','صعوبة الحمل','تساقط شعر الرأس'],causes:'مقاومة الأنسولين، ارتفاع هرمونات الذكورة، عوامل وراثية',treatment:'تعديل نمط الحياة، حبوب منع الحمل الهرمونية، ميتفورمين، أدوية التبويض',prevention:'الحفاظ على وزن صحي، ممارسة الرياضة، تجنب السكريات',duration:'مزمن لكن الأعراض تتحسن بالعلاج',zones:['abdomen'],tags:['هرموني','مزمن'],tips:['النظام الغذائي المنخفض الكربوهيدرات يحسن حساسية الأنسولين بشكل ملحوظ','الرياضة 30 دقيقة يومياً تقلل مستوى الأنسولين وتنظم الهرمونات','تجنب الكربوهيدرات المكررة كالخبز الأبيض والسكر والعصائر','إنقاص 5-10% من وزنك يمكن أن يستعيد انتظام الدورة الشهرية']},
+  {id:'adrenal_fatigue',cat:'endo',icon:'⚡',emoji:'⚗️',name:'قصور الغدة الكظرية',nameEn:'Adrenal Insufficiency',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'حالة لا تنتج فيها الغدتان الكظريتان كميات كافية من الكورتيزول وأحياناً الألدوستيرون.',symptoms:['إرهاق شديد مزمن','فقدان الوزن','فقدان الشهية','غثيان وقيء','ألم في البطن','انخفاض ضغط الدم','تغميق الجلد'],causes:'تدمير المناعة الذاتية للغدة (مرض أديسون)، عدوى، بعض الأدوية، توقف الكورتيزون فجأة',treatment:'هرمون الكورتيزول الاصطناعي يومياً، الألدوستيرون إذا لزم',prevention:'عدم إيقاف الكورتيزون المزمن فجأة، متابعة طبية منتظمة',duration:'مزمن يحتاج علاجاً مدى الحياة',zones:['abdomen'],tags:['هرموني','مزمن'],warning:'أزمة الغدة الكظرية (ضغط منخفض جداً + تقيؤ + ألم شديد) = طوارئ فورية',tips:['احمل معك دائماً بطاقة طبية تشير إلى حاجتك للكورتيزون في حالات الطوارئ','لا تتوقف عن الدواء أبداً حتى عند تحسنك — الغدة لا تعمل وحدها','زد جرعة الدواء بإذن طبيبك أثناء المرض أو الإجهاد الشديد','الملح مسموح ومفيد لك خلافاً لأمراض أخرى — يساعد على رفع الضغط']},
+
+];
+
+// ===== ZONES MAP =====
+const ZONE_DATA = {
+  head:{
+    name:'الرأس والرقبة', sub:'الأمراض المرتبطة بالرأس والجهاز العصبي',
+    diseases:['migraine','cold','fever','flu'],
+  },
+  chest:{
+    name:'الصدر', sub:'القلب والرئتين والجهاز التنفسي',
+    diseases:['hypertension','angina','arrhythmia','heartfailure','asthma','pneumonia','copd','flu','anemia'],
+  },
+  abdomen:{
+    name:'البطن', sub:'الجهاز الهضمي والأعضاء الداخلية',
+    diseases:['gerd','ibs','appendicitis','ulcer','diabetes2'],
+  },
+  arms:{
+    name:'الذراعان', sub:'الأوعية الدموية والمفاصل',
+    diseases:['hypertension','angina','arrhythmia','anemia'],
+  },
+  legs:{
+    name:'الساقان', sub:'الأوعية الدموية والعضلات',
+    diseases:['heartfailure','diabetes2','anemia'],
+  },
+};
+
+// ============================================
+// STATE
+// ============================================
+let selectedSymptoms = [];
+let currentFilter = 'all';
+let checkerArea = '';
+let checkerInfo = {age:'adult', dur:'days', sev:'moderate'};
+let checkerStep = 0;
+
+// SYMPTOMS PER AREA
+const AREA_SYMPTOMS = {
+  head:['صداع شديد','صداع نابض','دوخة','إغماء','رؤية ضبابية','رؤية مزدوجة','ألم في العين','احمرار العين','حساسية للضوء','حساسية للصوت','تصلب الرقبة','صعوبة الكلام','شلل مفاجئ','ارتباك','فقدان الذاكرة','رعشة','احتقان أنف','سيلان أنف','التهاب حلق','بحة صوت','عطس','نزيف أنف','طنين أذن','ألم أذن','حمى','قشعريرة','تعرق ليلي'],
+  chest:['ألم صدر','ضيق تنفس','خفقان','سرعة ضربات القلب','سعال جاف','سعال بلغم','سعال دموي','صفير صدر','ضيق صدر','تعرق بارد','ألم ينتشر للذراع','ألم الكتف اليسر','غثيان مع ألم صدر','تورم القدمين','إرهاق شديد','فقدان الشهية','حمى مرتفعة'],
+  abdomen:['ألم بطن','ألم حارق في الوسط','ألم أسفل يمين البطن','ألم أسفل يسار البطن','حرقة معدة','انتفاخ','غثيان','قيء','إسهال','إمساك','دم في البراز','بول دموي','حرقة تبول','كثرة التبول','تبول ليلي','اصفرار الجلد','تورم البطن','فقدان شهية','زيادة وزن مفاجئة','فقدان وزن'],
+  limbs:['ألم مفاصل','تورم مفاصل','تيبس صباحي','ألم ظهر','ألم ينتشر للساق','تنميل الأطراف','ضعف العضلات','تورم القدم','صعوبة المشي','كسور متكررة','آلام عضلية','ألم عند المجهود','برودة الأطراف','تغير لون الأظافر','رعشة'],
+  skin:['حكة شديدة','احمرار الجلد','طفح جلدي','بثور','جفاف الجلد','تشقق الجلد','لويحات جلدية','تقشر الجلد','تورم موضعي','ألم جلدي','تغير لون الجلد','شعر بارد عند اللمس','حروق جلدية','قشور فضية','ندوب جلدية'],
+  general:['إرهاق شديد','حمى','قشعريرة','تعرق زائد','فقدان وزن','زيادة وزن','فقدان الشهية','عطش زائد','كثرة التبول','ضعف عام','آلام جسم','تغير المزاج','اكتئاب','قلق','اضطراب النوم','صداع عام','دوخة عامة','تورم عام'],
+};
+
+function selectArea(area, el){
+  checkerArea = area;
+  document.querySelectorAll('.area-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  setTimeout(()=>goStep(1), 300);
+}
+
+function goStep(n){
+  const syms = document.querySelectorAll('.sym-chip.sel');
+  if(n===2 && syms.length===0){ alert('اختر عرضاً واحداً على الأقل!'); return; }
+  
+  checkerStep = n;
+  document.querySelectorAll('.checker-step').forEach(s=>s.style.display='none');
+  document.getElementById('step'+n).style.display='block';
+  document.querySelectorAll('.step-ind').forEach((s,i)=>{
+    s.classList.toggle('active', i===n);
+    s.classList.toggle('done', i<n);
+  });
+
+  if(n===1){
+    // Build symptom chips for this area
+    const area = checkerArea || 'general';
+    const symsForArea = AREA_SYMPTOMS[area] || AREA_SYMPTOMS.general;
+    document.getElementById('areaSymptoms').innerHTML = symsForArea.map(s=>
+      `<span class="sym-chip" onclick="this.classList.toggle('sel')">${s}</span>`
+    ).join('');
+    selectedSymptoms = [];
+  }
+}
+
+function selectInfo(type, val, el){
+  checkerInfo[type] = val;
+  el.closest('div').querySelectorAll('.info-chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+async function runAICheck(){
+  // Collect selected symptoms
+  selectedSymptoms = [...document.querySelectorAll('.sym-chip.sel')].map(e=>e.textContent.trim());
+  if(selectedSymptoms.length===0){ alert('اختر عرضاً واحداً على الأقل!'); return; }
+
+  goStep(3);
+  document.getElementById('aiLoading').style.display='block';
+  document.getElementById('aiDone').style.display='none';
+
+  // Build matches from DISEASES data
+  const results = DISEASES.map(d=>{
+    const matches = d.symptoms.filter(s=>selectedSymptoms.some(sel=>s.includes(sel)||sel.includes(s)));
+    // Boost score based on severity match with user's sev
+    let score = matches.length / d.symptoms.length;
+    if(checkerInfo.sev==='severe' && d.severity>=4) score *= 1.3;
+    if(checkerInfo.sev==='mild' && d.severity<=2) score *= 1.2;
+    if(checkerInfo.dur==='months' && ['مزمن'].some(t=>d.tags.includes(t))) score *= 1.2;
+    if(checkerInfo.dur==='hours' && ['طارئ'].some(t=>d.tags.includes(t))) score *= 1.3;
+    return {...d, matchCount:matches.length, matchSyms:matches, score};
+  }).filter(d=>d.matchCount>0).sort((a,b)=>b.score-a.score);
+
+  // Call Claude AI for analysis
+  let aiText = '';
+  try {
+    const prompt = `أنت طبيب متخصص. المريض يعاني من الأعراض التالية: ${selectedSymptoms.join('، ')}.
+العمر: ${({child:'طفل',teen:'مراهق',adult:'بالغ',senior:'كبير في السن'})[checkerInfo.age]}.
+مدة الأعراض: ${({hours:'ساعات',days:'أيام',weeks:'أسابيع',months:'أشهر فأكثر'})[checkerInfo.dur]}.
+شدة الأعراض: ${({mild:'خفيفة',moderate:'متوسطة',severe:'شديدة'})[checkerInfo.sev]}.
+
+اكتب تحليلاً طبياً موجزاً (3-4 جمل) بالعربية يشمل:
+1. أبرز الأمراض المحتملة بناءً على هذه الأعراض مجتمعة
+2. ما إذا كانت الأعراض تستدعي الذهاب للطوارئ أم يمكن الانتظار
+3. نصيحة عملية واحدة
+
+تذكر: اكتب كطبيب حقيقي، مختصر ومفيد، بدون مقدمات.`;
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:400,
+        messages:[{role:'user', content:prompt}]
+      })
+    });
+    const data = await resp.json();
+    aiText = data.content?.[0]?.text || '';
+  } catch(e) {
+    aiText = '';
+  }
+
+  document.getElementById('aiLoading').style.display='none';
+  document.getElementById('aiDone').style.display='block';
+
+  // Show results panel
+  const panel = document.getElementById('resultsPanel');
+  const grid = document.getElementById('resultsGrid');
+  
+  const urgents = results.filter(d=>d.tags?.includes('طارئ'));
+  const urgentBanner = urgents.length>0 ? `
+    <div class="result-urgent">
+      <span style="font-size:24px">🚨</span>
+      <div>
+        <div style="font-weight:800;color:var(--red);font-size:15px">تحذير: أعراض قد تستدعي الطوارئ</div>
+        <div style="font-size:13px;color:#666;margin-top:4px">${urgents.map(d=>d.name).join(' · ')} — إذا كانت الأعراض شديدة اتصل بالإسعاف فوراً</div>
+      </div>
+    </div>` : '';
+
+  const aiBox = aiText ? `
+    <div class="ai-analysis-box" style="grid-column:1/-1">
+      <div class="ai-analysis-title">🤖 تحليل الذكاء الاصطناعي الطبي</div>
+      <div class="ai-analysis-text">${aiText}</div>
+      <div style="font-size:11px;color:var(--gray-4);margin-top:10px;border-top:1px solid var(--gray-2);padding-top:8px">⚠️ هذا التحليل للاسترشاد فقط ولا يغني عن استشارة الطبيب</div>
+    </div>` : '';
+
+  document.getElementById('resultsTitle').innerHTML = `
+    <span>نتائج التحليل — ${selectedSymptoms.length} عرض — ${results.length} مرض محتمل</span>`;
+
+  if(results.length===0){
+    grid.innerHTML = urgentBanner + aiBox + '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--gray-4)">لم يتم العثور على أمراض مطابقة. جرب أعراضاً أخرى.</div>';
+  } else {
+    const top = results.slice(0,8);
+    grid.innerHTML = urgentBanner + aiBox + top.map((d,i)=>{
+      const pct = Math.min(99, Math.round(d.score*100));
+      const barColor = pct>=60?'var(--green)':pct>=35?'var(--orange)':'var(--gray-4)';
+      const matchClass = pct>=50?'match-high':'match-mid';
+      const symsHtml = d.matchSyms.map(s=>`<span class="rtag" style="background:${d.colorPale};color:${d.colorText}">${s}</span>`).join('');
+      const urgentBadge = d.tags?.includes('طارئ') ? '<span style="background:#FDEDEC;color:var(--red);font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-right:6px">🚨 طارئ</span>' : '';
+      return `
+      <div class="result-card" onclick="openModal('${d.id}')" style="border-color:${i===0?d.color:'var(--gray-3)'}">
+        <div class="result-match ${matchClass}">${pct}%</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span style="font-size:28px">${d.icon}</span>
+          <div>
+            <div style="font-size:10px;color:${d.colorText};font-weight:700;margin-bottom:2px">${catLabel(d.cat)}</div>
+            <div class="result-card-name">${urgentBadge}${d.name}</div>
+          </div>
+        </div>
+        <div class="result-card-desc">${d.desc.slice(0,90)}...</div>
+        <div style="margin:10px 0 6px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px">
+            <span style="color:var(--gray-5)">نسبة التطابق</span>
+            <span style="font-weight:700;color:${barColor}">${pct}%</span>
+          </div>
+          <div style="height:5px;background:var(--gray-2);border-radius:3px;overflow:hidden">
+            <div class="result-score-bar" style="width:${pct}%;background:${barColor}"></div>
+          </div>
+        </div>
+        <div class="result-card-tags">${symsHtml}</div>
+      </div>`;
+    }).join('');
+  }
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetChecker(){
+  checkerStep=0; checkerArea=''; selectedSymptoms=[];
+  checkerInfo={age:'adult',dur:'days',sev:'moderate'};
+  document.querySelectorAll('.checker-step').forEach(s=>s.style.display='none');
+  document.getElementById('step0').style.display='block';
+  document.querySelectorAll('.area-btn').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.step-ind').forEach((s,i)=>{s.classList.toggle('active',i===0);s.classList.remove('done')});
+  document.getElementById('resultsPanel').style.display='none';
+}
+
+// ============================================
+// RENDER DISEASES
+// ============================================
+function renderDiseases(filter='all'){
+  const grid = document.getElementById('diseaseGrid');
+  const list = filter==='all' ? DISEASES : DISEASES.filter(d=>d.cat===filter);
+  grid.innerHTML = list.map(d=>diseaseCardHTML(d)).join('');
+}
+
+function diseaseCardHTML(d){
+  const syms = d.symptoms.slice(0,4).map(s=>`<span class="dsym" style="background:${d.colorPale};color:${d.colorText}">${s}</span>`).join('');
+  const dots = [1,2,3,4,5].map(i=>`<span class="sdot${i<=d.severity?' filled':''}" style="color:${d.color}"></span>`).join('');
+  return `
+  <div class="disease-card" onclick="openModal('${d.id}')">
+    <div class="dc-header">
+      <div class="dc-icon" style="background:${d.colorPale}">${d.icon}</div>
+      <div class="dc-meta">
+        <div class="dc-category" style="color:${d.colorText}">${catLabel(d.cat)}</div>
+        <div class="dc-name">${d.name}</div>
+      </div>
+    </div>
+    <div class="dc-body">
+      <div class="dc-desc">${d.desc.slice(0,100)}...</div>
+      <div class="dc-symptoms">${syms}</div>
+    </div>
+    <div class="dc-footer">
+      <div class="dc-severity" style="color:${d.color}">
+        <div class="severity-dots">${dots}</div>
+        ${d.severityLabel}
+      </div>
+      <button class="dc-btn" style="background:${d.colorPale};color:${d.colorText}">تفاصيل ←</button>
+    </div>
+  </div>`;
+}
+
+function catLabel(cat){
+  return {heart:'❤️ قلب وأوعية',resp:'🫁 تنفسي',digest:'🫀 هضمي',general:'🌡️ عام',neuro:'🧠 مخ وأعصاب',bones:'🦴 عظام ومفاصل',skin:'🧴 جلدية',kidney:'🫘 كلى وبول',eye:'👁️ عيون',endo:'⚗️ غدد وهرمونات'}[cat]||cat;
+}
+
+// ============================================
+// MODAL
+// ============================================
+let currentModalId = '';
+function openModal(id){
+  const d = DISEASES.find(x=>x.id===id);
+  if(!d) return;
+  currentModalId = id;
+  const dots=[1,2,3,4,5].map(i=>`<span class="sdot${i<=d.severity?' filled':''}" style="color:${d.color};width:12px;height:12px;border-radius:50%;display:inline-block;background:${i<=d.severity?d.color:'var(--gray-3)'};margin-left:3px"></span>`).join('');
+  const syms = d.symptoms.map(s=>`<div class="msym" style="background:${d.colorPale};color:${d.colorText}">• ${s}</div>`).join('');
+  const warn = d.warning ? `<div class="modal-warning">⚠️ <div>${d.warning}</div></div>` : '';
+  const tipsSection = d.tips && d.tips.length ? `
+    <div class="modal-section">
+      <div class="modal-section-title" style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:18px">💡</span> نصائح منزلية ووقائية
+      </div>
+      <div style="display:grid;gap:8px;margin-top:8px">
+        ${d.tips.map((tip,i) => `
+        <div style="display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#F0F9FF,#fff);border:1px solid #D5E8F5;border-radius:10px;padding:10px 14px">
+          <span style="background:#1B6CA8;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">${i+1}</span>
+          <span style="font-size:13px;line-height:1.7;color:#2C3E50">${tip}</span>
+        </div>`).join('')}
+      </div>
+    </div>` : '';
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-icon" style="background:${d.colorPale}">${d.icon}</div>
+      <div class="modal-title-wrap">
+        <div class="modal-category" style="color:${d.colorText}">${catLabel(d.cat)}</div>
+        <div class="modal-title">${d.name}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">نبذة عن المرض</div>
+        <div class="modal-desc">${d.desc}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">الأعراض الشائعة</div>
+        <div class="modal-symptoms">${syms}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-grid">
+          <div class="modal-info-box">
+            <div class="mib-label">الأسباب</div>
+            <div class="mib-value" style="font-size:13px;font-weight:500">${d.causes}</div>
+          </div>
+          <div class="modal-info-box">
+            <div class="mib-label">العلاج</div>
+            <div class="mib-value" style="font-size:13px;font-weight:500">${d.treatment}</div>
+          </div>
+          <div class="modal-info-box">
+            <div class="mib-label">الوقاية</div>
+            <div class="mib-value" style="font-size:13px;font-weight:500">${d.prevention}</div>
+          </div>
+          <div class="modal-info-box">
+            <div class="mib-label">المدة</div>
+            <div class="mib-value" style="font-size:13px;font-weight:500">${d.duration}</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">درجة الخطورة</div>
+        <div style="display:flex;align-items:center;gap:10px">${dots}<span style="font-size:14px;font-weight:700;color:${d.color}">${d.severityLabel}</span></div>
+      </div>
+      ${tipsSection}
+      ${warn}
+      <div class="modal-warning" style="background:var(--primary-pale);border-color:var(--primary)">
+        ℹ️ <div style="color:var(--primary)">هذه المعلومات للتثقيف فقط. استشر طبيبك للتشخيص والعلاج.</div>
+      </div>
+      <div id="geminiAnswer" style="display:none;margin-top:12px;background:linear-gradient(135deg,#EBF5FB,#fff);border:1.5px solid #2980B9;border-radius:14px;padding:16px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1B6CA8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span style="font-weight:800;color:#1B6CA8;font-size:14px">تحليل Gemini AI</span>
+          <div id="geminiLoader" style="display:none;width:16px;height:16px;border:2px solid #2980B9;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:auto"></div>
+        </div>
+        <div id="geminiText" style="font-size:13px;line-height:1.9;color:#2C3E50"></div>
+        <div style="font-size:10px;color:#7F8C8D;margin-top:8px;padding-top:8px;border-top:1px solid #D5E8F5">⚠️ هذا التحليل بالذكاء الاصطناعي للتثقيف فقط ولا يُغني عن الطبيب</div>
+      </div>
+    </div>
+    <!-- TIPS SECTION injected by JS -->
+    <div class="modal-footer">
+      <button class="modal-btn modal-btn-sec" onclick="closeModal()">إغلاق</button>
+      <button class="modal-btn" id="geminiBtn" style="background:linear-gradient(135deg,#1B6CA8,#4285F4);color:#fff;border:none;display:flex;align-items:center;gap:6px" onclick="askGemini(currentModalId)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        اسأل Gemini AI
+      </button>
+    </div>`;
+  // Reset gemini box after HTML is built
+  const ga = document.getElementById('geminiAnswer');
+  if(ga) ga.style.display='none';
+  const gt = document.getElementById('geminiText');
+  if(gt) gt.innerHTML='';
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+
+// ============================================
+// FILTER
+// ============================================
+function filterCat(cat, btn){
+  currentFilter=cat;
+  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDiseases(cat);
+}
+
+// ============================================
+// SYMPTOM CHECKER
+// ============================================
+// toggleSymptom and checkSymptoms replaced by new multi-step checker above
+
+// ============================================
+// BODY MAP
+// ============================================
+function selectZone(zone){
+  // Reset all zones
+  document.querySelectorAll('.body-zone').forEach(z=>z.classList.remove('active'));
+  // Activate matching zones
+  document.querySelectorAll(`[id^="zone-"]`).forEach(z=>{
+    if(z.id.includes(zone)||
+      (zone==='chest'&&z.id==='zone-chest')||
+      (zone==='head'&&z.id==='zone-head')||
+      (zone==='abdomen'&&(z.id==='zone-abdomen'||z.id==='zone-pelvis'))||
+      (zone==='arms'&&(z.id==='zone-leftarm'||z.id==='zone-rightarm'))||
+      (zone==='legs'&&(z.id==='zone-leftleg'||z.id==='zone-rightleg'))
+    ) z.classList.add('active');
+  });
+
+  const zd = ZONE_DATA[zone];
+  if(!zd) return;
+  const diseases = zd.diseases.map(id=>DISEASES.find(d=>d.id===id)).filter(Boolean);
+
+  document.getElementById('bodymapInfo').innerHTML=`
+    <div class="bm-selected">
+      <div class="bm-zone-title">${zd.name}</div>
+      <div class="bm-zone-sub">${zd.sub}</div>
+      <div class="bm-diseases">
+        ${diseases.map(d=>`
+        <div class="bm-disease" onclick="openModal('${d.id}')">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:22px">${d.icon}</span>
+            <div>
+              <div class="bm-disease-name" style="color:${d.color}">${d.name}</div>
+              <div class="bm-disease-desc">${d.symptoms.slice(0,3).join(' · ')}</div>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+// ============================================
+// SEARCH
+// ============================================
+function handleSearch(val){
+  const box=document.getElementById('searchResults');
+  if(!val.trim()){box.style.display='none';return;}
+  const q=val.toLowerCase();
+  const res=DISEASES.filter(d=>
+    d.name.includes(val)||
+    d.symptoms.some(s=>s.includes(val))||
+    d.nameEn.toLowerCase().includes(q)
+  ).slice(0,6);
+  if(!res.length){box.style.display='none';return;}
+  box.innerHTML=res.map(d=>`
+    <div class="sr-item" onclick="openModal('${d.id}');document.getElementById('searchResults').style.display='none';document.getElementById('searchInput').value=''">
+      <span class="sr-icon">${d.icon}</span>
+      <div><div class="sr-name">${d.name}</div><div class="sr-desc">${d.symptoms.slice(0,2).join(' · ')}</div></div>
+    </div>`).join('');
+  box.style.display='block';
+}
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.nav-search-wrap')) document.getElementById('searchResults').style.display='none';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// ============================================
+// INIT
+// ============================================
+
+// ============================================
+// GEMINI AI — تحليل المرض
+// ============================================
+const GEMINI_KEY = 'AIzaSyDNH64-e1TL17CJxax2jfeGZhhqogV634I';
+
+async function askGemini(diseaseId){
+  const d = DISEASES.find(x=>x.id===diseaseId);
+  if(!d) return;
+
+  const box = document.getElementById('geminiAnswer');
+  const loader = document.getElementById('geminiLoader');
+  const textEl = document.getElementById('geminiText');
+
+  box.style.display='block';
+  loader.style.display='block';
+  textEl.innerHTML='<span style="color:#7F8C8D">جارٍ تحليل المرض بالذكاء الاصطناعي...</span>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  const prompt = `أنت طبيب متخصص ومعلم صحي. أكتب تحليلاً طبياً شاملاً عن مرض "${d.name}" بالعربية يشمل:
+
+1. **لماذا يحدث هذا المرض فعلاً؟** اشرح الآلية البيولوجية بأسلوب مبسط مثير للاهتمام
+2. **ما الذي يشعر به المريض فعلاً؟** صف التجربة بتعاطف وواقعية  
+3. **أهم 3 نصائح عملية يومية** لتحسين نوعية الحياة مع هذا المرض
+4. **إشارة تحذيرية واحدة** — متى يجب الذهاب للطبيب فوراً؟
+5. **حقيقة مثيرة** عن هذا المرض يجهلها معظم الناس
+
+الأعراض الموثقة: ${d.symptoms.join('، ')}
+الخطورة: ${d.severityLabel}
+
+أكتب بأسلوب إنساني دافئ، مختصر ومفيد، بدون عناوين رسمية — فقرات سلسة.`;
+
+  try {
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,
+      {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          contents:[{parts:[{text:prompt}]}],
+          generationConfig:{temperature:0.7,maxOutputTokens:600}
+        })
+      }
+    );
+    const data = await resp.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتمكن الذكاء الاصطناعي من الإجابة الآن.';
+    
+    // Format the response with nice styling
+    const formatted = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#1B6CA8">$1</strong>')
+      .replace(/\n\n/g, '</p><p style="margin-top:8px">')
+      .replace(/\n/g, '<br>');
+    
+    loader.style.display='none';
+    textEl.innerHTML = '<p>' + formatted + '</p>';
+  } catch(e) {
+    loader.style.display='none';
+    textEl.innerHTML = '<span style="color:var(--red)">حدث خطأ في الاتصال. تحقق من الإنترنت وحاول مجدداً.</span>';
+  }
+}
+
+// ============================================
+// UPDATE HERO STATS
+// ============================================
+document.addEventListener('DOMContentLoaded', ()=>{
+  const totalDiseases = DISEASES.length;
+  const statsNums = document.querySelectorAll('.hero-stat-num');
+  if(statsNums[0]) statsNums[0].textContent = totalDiseases + '+';
+});
+
+renderDiseases();
+</script>
+</body>
+</html>
