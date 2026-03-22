@@ -290,7 +290,7 @@ if(localStorage.getItem('disc_accepted')==='1'){
       <h1>تعرّف على أعراضك<br><span>وافهم صحتك</span></h1>
       <p class="hero-sub">اختر أعراضك من القائمة واكتشف الأمراض المحتملة مع شرح طبي مفصل من متخصصين</p>
       <div class="hero-stats">
-        <div class="hero-stat"><div class="hero-stat-num">55+</div><div class="hero-stat-label">مرض موثق</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">66+</div><div class="hero-stat-label">مرض موثق</div></div>
         <div class="hero-stat"><div class="hero-stat-num">10</div><div class="hero-stat-label">تخصصات طبية</div></div>
         <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">عرض مرضي</div></div>
       </div>
@@ -934,13 +934,44 @@ const DISEASES = [
   {id:'pcos',cat:'endo',icon:'🔵',emoji:'⚗️',name:'متلازمة تكيس المبايض',nameEn:'Polycystic Ovary Syndrome',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'اضطراب هرموني شائع يصيب النساء في سن الإنجاب، يتميز بخلل في الهرمونات وأكياس صغيرة في المبايض.',symptoms:['اضطراب الدورة الشهرية أو انقطاعها','زيادة وزن خاصة في منطقة البطن','شعر زائد في الوجه والجسم','حب شباب مستمر','صعوبة الحمل','تساقط شعر الرأس'],causes:'مقاومة الأنسولين، ارتفاع هرمونات الذكورة، عوامل وراثية',treatment:'تعديل نمط الحياة، حبوب منع الحمل الهرمونية، ميتفورمين، أدوية التبويض',prevention:'الحفاظ على وزن صحي، ممارسة الرياضة، تجنب السكريات',duration:'مزمن لكن الأعراض تتحسن بالعلاج',zones:['abdomen'],tags:['هرموني','مزمن'],tips:['النظام الغذائي المنخفض الكربوهيدرات يحسن حساسية الأنسولين بشكل ملحوظ','الرياضة 30 دقيقة يومياً تقلل مستوى الأنسولين وتنظم الهرمونات','تجنب الكربوهيدرات المكررة كالخبز الأبيض والسكر والعصائر','إنقاص 5-10% من وزنك يمكن أن يستعيد انتظام الدورة الشهرية']},
   {id:'adrenal_fatigue',cat:'endo',icon:'⚡',emoji:'⚗️',name:'قصور الغدة الكظرية',nameEn:'Adrenal Insufficiency',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'حالة لا تنتج فيها الغدتان الكظريتان كميات كافية من الكورتيزول وأحياناً الألدوستيرون.',symptoms:['إرهاق شديد مزمن','فقدان الوزن','فقدان الشهية','غثيان وقيء','ألم في البطن','انخفاض ضغط الدم','تغميق الجلد'],causes:'تدمير المناعة الذاتية للغدة (مرض أديسون)، عدوى، بعض الأدوية، توقف الكورتيزون فجأة',treatment:'هرمون الكورتيزول الاصطناعي يومياً، الألدوستيرون إذا لزم',prevention:'عدم إيقاف الكورتيزون المزمن فجأة، متابعة طبية منتظمة',duration:'مزمن يحتاج علاجاً مدى الحياة',zones:['abdomen'],tags:['هرموني','مزمن'],warning:'أزمة الغدة الكظرية (ضغط منخفض جداً + تقيؤ + ألم شديد) = طوارئ فورية',tips:['احمل معك دائماً بطاقة طبية تشير إلى حاجتك للكورتيزون في حالات الطوارئ','لا تتوقف عن الدواء أبداً حتى عند تحسنك — الغدة لا تعمل وحدها','زد جرعة الدواء بإذن طبيبك أثناء المرض أو الإجهاد الشديد','الملح مسموح ومفيد لك خلافاً لأمراض أخرى — يساعد على رفع الضغط']},
 
+  // ===== قلب إضافي =====
+  {id:'pericarditis',cat:'heart',icon:'🫀',emoji:'❤️',name:'التهاب التامور',nameEn:'Pericarditis',color:'var(--red)',colorPale:'var(--red-pale)',colorText:'#922B21',severity:3,severityLabel:'متوسط',desc:'التهاب الكيس المحيط بالقلب (التامور)، غالباً بسبب عدوى فيروسية. يسبب ألماً حاداً مميزاً يتحسن بالانحناء للأمام.',symptoms:['ألم صدر حاد يزيد بالاستلقاء ويخف بالانحناء للأمام','حمى خفيفة','ضيق تنفس خفيف','خفقان','إرهاق','ألم يمتد للكتف الأيسر'],causes:'فيروسات (الأكثر شيوعاً)، بكتيريا، أمراض مناعية، الفشل الكلوي، الإشعاع',treatment:'مضادات الالتهاب (آيبوبروفين)، كولشيسين، الراحة التامة',prevention:'علاج العدوى الفيروسية مبكراً، الراحة الكافية',duration:'أسابيع، معظم الحالات تشفى تلقائياً',zones:['chest'],tags:['حاد','التهابي'],tips:['انحنِ للأمام أثناء الألم — يخفف الضغط على التامور فوراً','الراحة التامة ضرورية — تجنب الرياضة حتى الشفاء الكامل','تناول مضادات الالتهاب مع الطعام لحماية المعدة','راقب ضيق التنفس — إذا تفاقم فقد يعني تراكم سائل']},
+
+  // ===== تنفسي إضافي =====
+  {id:'bronchitis',cat:'resp',icon:'🌬️',emoji:'🫁',name:'التهاب القصبات الهوائية',nameEn:'Bronchitis',color:'var(--primary)',colorPale:'var(--primary-pale)',colorText:'#1A5276',severity:2,severityLabel:'خفيف',desc:'التهاب بطانة الأنابيب التي تنقل الهواء من وإلى الرئتين. يمكن أن يكون حاداً (طارئاً) أو مزمناً.',symptoms:['سعال مستمر مع بلغم أصفر أو أخضر','ضيق تنفس خفيف','صفير عند التنفس','حمى خفيفة وقشعريرة','إرهاق','ألم في الصدر عند السعال','احتقان أنف'],causes:'فيروسات في الغالب، بكتيريا أحياناً، التدخين، تلوث الهواء',treatment:'الراحة والسوائل، مسكنات الألم، موسعات الشعب، مضادات حيوية إذا بكتيري',prevention:'الإقلاع عن التدخين، تجنب الملوثات، لقاح الإنفلونزا',duration:'7-10 أيام للحاد، المزمن يستمر 3+ أشهر',zones:['chest'],tags:['شائع','تنفسي'],tips:['اشرب ماءً دافئاً وكثيراً لتسييل البلغم وتسهيل طرده','ضع مرطب هواء في الغرفة خاصة ليلاً','تجنب الغرف المدخنة والهواء الملوث تماماً','البخار الدافئ (حمام بخار أو وعاء ماء ساخن) يخفف الاحتقان']},
+  {id:'pneumothorax',cat:'resp',icon:'💨',emoji:'🫁',name:'استرواح الصدر',nameEn:'Pneumothorax',color:'var(--primary)',colorPale:'var(--primary-pale)',colorText:'#1A5276',severity:5,severityLabel:'طارئ جداً',desc:'تسرب الهواء إلى الفراغ بين الرئة وجدار الصدر مما يسبب انهياراً جزئياً أو كلياً في الرئة.',symptoms:['ضيق تنفس مفاجئ شديد','ألم صدر حاد مفاجئ جانبي','سرعة ضربات القلب','شحوب أو زرقة الشفاه','قلق وتوتر شديد'],causes:'إصابة، طخة إبرة، ضعف أنسجة الرئة، التدخين، بعض الأمراض الرئوية',treatment:'إبرة تصريف الهواء، أنبوب صدري، مراقبة في المستشفى',prevention:'تجنب التدخين، الحذر في الأنشطة الشديدة لمن سبق إصابته',duration:'طارئ يستدعي علاجاً فورياً في المستشفى',zones:['chest'],tags:['طارئ'],warning:'ضيق تنفس مفاجئ شديد مع ألم صدر = اتصل بالإسعاف فوراً دون تأخير',tips:['لا تنتظر — هذا طارئ يستوجب المستشفى فوراً','لا تمارس أي مجهود جسدي','الجلوس منتصباً يساعد على التنفس أثناء انتظار الإسعاف']},
+
+  // ===== هضمي إضافي =====
+  {id:'crohns',cat:'digest',icon:'🔴',emoji:'🫀',name:'مرض كرون',nameEn:'Crohn Disease',color:'var(--green)',colorPale:'var(--green-pale)',colorText:'#1A5E34',severity:4,severityLabel:'خطير',desc:'مرض التهابي مزمن يمكن أن يصيب أي جزء من الجهاز الهضمي من الفم إلى الشرج، ويسبب التهاباً عميقاً في جدار الأمعاء.',symptoms:['إسهال مزمن مع دم أحياناً','ألم بطن شديد متكرر','فقدان وزن غير مبرر','حمى متكررة','إرهاق شديد','قرح فموية','ألم حول فتحة الشرج'],causes:'خلل في المناعة الذاتية، عوامل وراثية، اضطراب بكتيريا الأمعاء',treatment:'مضادات الالتهاب، مثبطات المناعة، أدوية بيولوجية، جراحة أحياناً',prevention:'لا وقاية محددة، الإقلاع عن التدخين يقلل الأعراض',duration:'مزمن مدى الحياة مع فترات نشاط وهدأة',zones:['abdomen'],tags:['مزمن','مناعي'],warning:'ألم شديد مع حمى وانتفاخ مفاجئ = طوارئ لاستبعاد انسداد أو ثقب',tips:['دوّن يومية الطعام لتحديد الأطعمة المحفزة لدك تحديداً','في فترات النشاط: الأطعمة اللينة المطبوخة أسهل هضماً','توقف عن التدخين — يضاعف شدة المرض بشكل مثبت','اشرب الماء بكثرة لتعويض فقد السوائل من الإسهال']},
+  {id:'hepatitis_b',cat:'digest',icon:'🟡',emoji:'🫀',name:'التهاب الكبد B',nameEn:'Hepatitis B',color:'var(--green)',colorPale:'var(--green-pale)',colorText:'#1A5E34',severity:4,severityLabel:'خطير',desc:'عدوى فيروسية تصيب الكبد وقد تتحول لحالة مزمنة تؤدي لتليف الكبد والسرطان إذا لم تُعالج.',symptoms:['اصفرار الجلد والعينين','بول داكن اللون','براز فاتح اللون','إرهاق شديد','غثيان وقيء','ألم أعلى البطن الأيمن','فقدان شهية'],causes:'فيروس HBV عبر الدم، الجنس غير المحمي، من أم مصابة لجنينها',treatment:'أدوية مضادة للفيروسات (تينوفوفير، إنتيكافير)، متابعة دورية',prevention:'لقاح التهاب الكبد B (فعّال 95%)، استخدام الواقي، عدم مشاركة الإبر',duration:'حاد: أشهر. مزمن: مدى الحياة يحتاج متابعة',zones:['abdomen'],tags:['معدٍ','فيروسي'],tips:['خذ اللقاح إذا لم تأخذه — لا يزال فعالاً في أي عمر','أخبر طبيبك وطبيب أسنانك بإصابتك قبل أي إجراء','لا تتبرع بالدم أو الأعضاء','تجنب الكحول تماماً — يسرع تدهور الكبد']},
+
+  // ===== عظام إضافي =====
+  {id:'fibromyalgia',cat:'bones',icon:'🔥',emoji:'🦴',name:'الفيبروميالجيا',nameEn:'Fibromyalgia',color:'#7F8C8D',colorPale:'#F2F3F4',colorText:'#4D5656',severity:3,severityLabel:'متوسط',desc:'اضطراب مزمن يتميز بآلام عضلية وهيكلية واسعة الانتشار مع إرهاق شديد واضطراب في النوم وتأثير على الذاكرة.',symptoms:['ألم منتشر في كل الجسم لأكثر من 3 أشهر','إرهاق شديد حتى بعد النوم','ألم عند الضغط على نقاط محددة','صعوبة التركيز (ضبابية الدماغ)','اضطراب النوم','صداع مزمن','قولون عصبي مصاحب'],causes:'غير معروف تماماً، اضطراب في معالجة الألم في الجهاز العصبي، إجهاد نفسي',treatment:'أدوية للألم العصبي، مضادات الاكتئاب، العلاج الطبيعي، التمارين المنتظمة',prevention:'إدارة التوتر، النوم الكافي، ممارسة الرياضة بانتظام',duration:'مزمن، التحسن ممكن بإدارة صحيحة',zones:['legs','arms','chest'],tags:['مزمن','ألم مزمن'],tips:['التمارين المائية الخفيفة هي الأفضل — تقوي العضلات دون إجهادها','نظّم وقت نومك بدقة — النوم السيء يضاعف الألم','تعلم تقنيات الاسترخاء العضلي التدريجي يومياً','قسّم مهامك اليومية لأجزاء صغيرة وخذ استراحات منتظمة']},
+  {id:'tendinitis',cat:'bones',icon:'💪',emoji:'🦴',name:'التهاب الأوتار',nameEn:'Tendinitis',color:'#7F8C8D',colorPale:'#F2F3F4',colorText:'#4D5656',severity:2,severityLabel:'خفيف',desc:'التهاب أو تهيّج في الوتر الذي يربط العضلة بالعظم، يحدث غالباً في الكتف والمرفق والركبة وكعب القدم.',symptoms:['ألم عند الحركة يزيد تدريجياً','حساسية عند الضغط على منطقة الوتر','تورم خفيف','تيبس وصعوبة في الحركة','احمرار خفيف أحياناً'],causes:'الإفراط في الاستخدام، حركات متكررة، الإصابة المفاجئة، التقدم في السن',treatment:'الراحة والثلج، مضادات الالتهاب، العلاج الطبيعي، حقن الكورتيزون',prevention:'الإحماء الجيد قبل الرياضة، تجنب التكرار المفرط، تقوية العضلات',duration:'أسابيع إلى أشهر حسب الشدة والعلاج',zones:['arms','legs'],tags:['شائع','رياضي'],tips:['ضع الثلج على المنطقة 20 دقيقة 3 مرات يومياً في الأيام الأولى','ارفع الطرف المصاب فوق مستوى القلب لتقليل الالتهاب','استبدل الحركة المؤلمة بحركة بديلة مؤقتاً لا تتوقف كلياً','عد للنشاط تدريجياً — العودة السريعة تسبب الانتكاس']},
+
+  // ===== جلدية إضافية =====
+  {id:'fungal_infection',cat:'skin',icon:'🍄',emoji:'🧴',name:'الفطريات الجلدية',nameEn:'Dermatophytosis',color:'#E91E8C',colorPale:'#FCE4F0',colorText:'#880E4F',severity:1,severityLabel:'بسيط',desc:'عدوى فطرية تصيب الجلد والأظافر والشعر. تشمل قدم الرياضي وسعفة الجسم والقراع.',symptoms:['حكة شديدة في المنطقة المصابة','احمرار دائري أو بقع متقشرة','جلد متشقق بين الأصابع','أظافر سميكة صفراء أو بيضاء','رائحة غير مريحة أحياناً'],causes:'الفطريات المعدية، الرطوبة، المشي حافياً في أماكن عامة، مشاركة المناشف',treatment:'كريمات مضادة للفطريات، أدوية فموية للحالات الشديدة',prevention:'تجفيف الجلد جيداً خاصة بين الأصابع، عدم مشاركة المناشف',duration:'2-4 أسابيع مع العلاج المنتظم',zones:['legs','arms'],tags:['معدٍ','شائع'],tips:['جفّف بين أصابع قدميك جيداً بعد كل حمام — الرطوبة غذاء الفطريات','غيّر جواربك يومياً واستخدم أحذية مريحة مهواة','استمر بالعلاج أسبوعاً كاملاً بعد اختفاء الأعراض لمنع الرجوع','لا تمشِ حافياً في الحمامات والمسابح العامة']},
+
+  // ===== كلى إضافية =====
+  {id:'glomerulonephritis',cat:'kidney',icon:'🔴',emoji:'🫘',name:'التهاب الكبيبات الكلوية',nameEn:'Glomerulonephritis',color:'#16A085',colorPale:'#E8F8F5',colorText:'#0E6655',severity:4,severityLabel:'خطير',desc:'التهاب في الوحدات الترشيحية الصغيرة في الكلى (الكبيبات)، يؤثر على قدرتها على تصفية الدم.',symptoms:['بول دموي أو بني داكن','بول رغوي','انتفاخ الوجه خاصة حول العينين صباحاً','ارتفاع ضغط الدم','تورم الكاحلين','تراجع كمية البول'],causes:'عدوى سابقة بالمكورات العقدية، أمراض مناعية، داء الذئبة',treatment:'مضادات حيوية (إذا بكتيري)، كورتيكوستيرويدات، أدوية ضغط الدم',prevention:'علاج التهاب الحلق البكتيري بسرعة، علاج الأمراض المناعية',duration:'حاد: أسابيع للتعافي. مزمن: يحتاج متابعة طويلة',zones:['abdomen'],tags:['كلوي','خطير'],tips:['قلل الملح والبروتين في طعامك خلال العلاج','راقب وزنك يومياً — زيادة مفاجئة تعني احتباس سوائل','خذ أدوية ضغط الدم بانتظام — تحمي الكلى من التدهور','لا تأخذ مضادات الالتهاب (آيبوبروفين) إلا بإذن طبيبك']},
+
+  // ===== عيون إضافية =====
+  {id:'macular_degeneration',cat:'eye',icon:'👁️',emoji:'👁️',name:'التنكس البقعي',nameEn:'Macular Degeneration',color:'#2980B9',colorPale:'#EBF5FB',colorText:'#1A5276',severity:4,severityLabel:'خطير',desc:'مرض تدريجي يصيب البقعة الصفراء في شبكية العين المسؤولة عن الرؤية المركزية الدقيقة.',symptoms:['تشويه الخطوط المستقيمة (تبدو متموجة)','بقعة مظلمة في مركز الرؤية','صعوبة قراءة النص الصغير','تدهور تدريجي في الرؤية المركزية','صعوبة التعرف على الوجوه'],causes:'التقدم في السن (الأكثر شيوعاً)، التدخين، الوراثة، التعرض المفرط للشمس',treatment:'حقن مضادات VEGF، علاج بالليزر، مكملات فيتامينات خاصة',prevention:'الإقلاع عن التدخين، نظارات شمسية واقية، نظام غذاء غني بمضادات الأكسدة',duration:'مزمن تدريجي — لا علاج شافٍ لكن العلاج يبطئ التقدم',zones:['head'],tags:['مزمن','شيخوخة'],tips:['أجرِ فحص شبكية العين سنوياً بعد عمر 50','افحص نفسك بشبكة Amsler يومياً للكشف المبكر عن أي تغيير','نظارات شمسية بحماية UV كاملة ضرورية في الخارج','نظام البحر الأبيض المتوسط (خضار، سمك، زيت زيتون) يحمي الشبكية']},
+
+  // ===== عصبي إضافي =====
+  {id:'ms',cat:'neuro',icon:'🧬',emoji:'🧠',name:'التصلب المتعدد',nameEn:'Multiple Sclerosis',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:4,severityLabel:'خطير',desc:'مرض مناعي ذاتي يهاجم فيه الجهاز المناعي الغلاف الميليني للأعصاب في الدماغ والحبل الشوكي.',symptoms:['تنميل أو وخز في الأطراف','ضعف في عضلة أو أكثر','اضطراب في التوازن والتنسيق','رؤية مزدوجة أو ضبابية','إرهاق شديد غير متناسب','اضطراب في الكلام','صعوبة في السيطرة على المثانة'],causes:'خلل مناعي ذاتي، عوامل وراثية، نقص فيتامين D، بعض الفيروسات',treatment:'أدوية معدّلة للمرض، الكورتيكوستيرويدات للنوبات، علاج أعراض',prevention:'لا وقاية محددة، فيتامين D الكافي قد يقلل الخطر',duration:'مزمن متفاوت — نوبات وهدأة أو تدريجي',zones:['head','legs','arms'],tags:['مناعي','مزمن'],tips:['تجنب الحرارة الشديدة — تفاقم الأعراض مؤقتاً (ظاهرة أوثوف)','مارس تمارين اليوغا والتمدد للحفاظ على المرونة','خطط ليومك في أوقات طاقتك العالية وتجنب الإرهاق','نظام غذاء مضاد للالتهاب مع أوميغا 3 قد يساعد']},
+  {id:'peripheral_neuropathy',cat:'neuro',icon:'⚡',emoji:'🧠',name:'اعتلال الأعصاب المحيطية',nameEn:'Peripheral Neuropathy',color:'#8E44AD',colorPale:'#F5EEF8',colorText:'#6C3483',severity:3,severityLabel:'متوسط',desc:'تلف في الأعصاب المحيطية الموصلة للمعلومات من وإلى الدماغ، يسبب ألماً وتنميلاً وضعفاً في الأطراف.',symptoms:['تنميل أو إحساس بالوخز في اليدين والقدمين','ألم حارق أو صاعق في الأطراف','حساسية مفرطة للمس الخفيف','ضعف عضلي في الأطراف','فقدان التوازن','ألم يزداد ليلاً'],causes:'السكري (الأكثر شيوعاً)، نقص B12، الكحول، بعض الأدوية، أمراض مناعية',treatment:'علاج السبب الأساسي، أدوية للألم العصبي، فيتامين B12',prevention:'السيطرة على السكري، الإقلاع عن الكحول، تجنب العوامل المسببة',duration:'قابل للتحسن بعلاج السبب الأساسي',zones:['legs','arms'],tags:['عصبي','مزمن'],tips:['افحص قدميك يومياً للجروح والقرح — قد لا تشعر بها بسبب خدر الحس','ارتدِ أحذية مريحة واسعة لتجنب الضغط على القدمين','تدليك القدمين بلطف يحسن الدورة الدموية الموضعية','الاستحمام بماء متوسط الحرارة — تجنب الماء الساخن جداً لخطر الحرق']},
+
+  // ===== غدد إضافية =====
+  {id:'cushings',cat:'endo',icon:'🌙',emoji:'⚗️',name:'متلازمة كوشينغ',nameEn:'Cushing Syndrome',color:'#D35400',colorPale:'#FDEBD0',colorText:'#784212',severity:3,severityLabel:'متوسط',desc:'اضطراب يحدث عند تعرض الجسم لمستويات عالية من الكورتيزول لفترة طويلة، سواء من إنتاج زائد أو أدوية.',symptoms:['وجه دائري منتفخ (وجه القمر)','تراكم دهون في منطقة الكتفين والبطن','خطوط أرجوانية في الجلد','ضعف عضلي خاصة في الفخذين','ارتفاع ضغط الدم','سكري','سهولة الكدمات'],causes:'ورم في الغدة النخامية أو الكظرية، جرعات عالية من الكورتيزون',treatment:'إزالة الورم جراحياً، تخفيض جرعة الكورتيزون، أدوية مثبطة للكورتيزول',prevention:'استخدام أقل جرعة فعّالة من الكورتيزون وأقصر مدة',duration:'مع العلاج الجراحي الناجح: تحسن ملحوظ خلال سنة',zones:['abdomen','head'],tags:['هرموني','نادر'],tips:['راقب ضغط دمك وسكرك يومياً خلال العلاج','تمارين خفيفة منتظمة تساعد على إعادة بناء العضلات','انتبه للكدمات وجروح الجلد — الشفاء يكون أبطأ','لا تتوقف عن الكورتيزون فجأة إذا كنت تأخذه — خطر الأزمة الكظرية']},
+
 ];
 
 // ===== ZONES MAP =====
 const ZONE_DATA = {
   head:{
     name:'الرأس والرقبة', sub:'الأمراض المرتبطة بالرأس والجهاز العصبي',
-    diseases:['migraine','cold','fever','flu'],
+    diseases:['migraine','cold','fever','flu','stroke','meningitis','alzheimer','parkinson','ms','epilepsy','rosacea','macular_degeneration','conjunctivitis','glaucoma','cataract','dry_eye'],
   },
   chest:{
     name:'الصدر', sub:'القلب والرئتين والجهاز التنفسي',
@@ -952,11 +983,11 @@ const ZONE_DATA = {
   },
   arms:{
     name:'الذراعان', sub:'الأوعية الدموية والمفاصل',
-    diseases:['hypertension','angina','arrhythmia','anemia'],
+    diseases:['arthritis','tendinitis','fibromyalgia','ms','peripheral_neuropathy','eczema','psoriasis','fungal_infection','vitiligo'],
   },
   legs:{
     name:'الساقان', sub:'الأوعية الدموية والعضلات',
-    diseases:['heartfailure','diabetes2','anemia'],
+    diseases:['gout','osteoporosis','slippeddisc','arthritis','tendinitis','fibromyalgia','peripheral_neuropathy','ms','fungal_infection'],
   },
 };
 
@@ -971,12 +1002,12 @@ let checkerStep = 0;
 
 // SYMPTOMS PER AREA
 const AREA_SYMPTOMS = {
-  head:['صداع شديد','صداع نابض','دوخة','إغماء','رؤية ضبابية','رؤية مزدوجة','ألم في العين','احمرار العين','حساسية للضوء','حساسية للصوت','تصلب الرقبة','صعوبة الكلام','شلل مفاجئ','ارتباك','فقدان الذاكرة','رعشة','احتقان أنف','سيلان أنف','التهاب حلق','بحة صوت','عطس','نزيف أنف','طنين أذن','ألم أذن','حمى','قشعريرة','تعرق ليلي'],
-  chest:['ألم صدر','ضيق تنفس','خفقان','سرعة ضربات القلب','سعال جاف','سعال بلغم','سعال دموي','صفير صدر','ضيق صدر','تعرق بارد','ألم ينتشر للذراع','ألم الكتف اليسر','غثيان مع ألم صدر','تورم القدمين','إرهاق شديد','فقدان الشهية','حمى مرتفعة'],
-  abdomen:['ألم بطن','ألم حارق في الوسط','ألم أسفل يمين البطن','ألم أسفل يسار البطن','حرقة معدة','انتفاخ','غثيان','قيء','إسهال','إمساك','دم في البراز','بول دموي','حرقة تبول','كثرة التبول','تبول ليلي','اصفرار الجلد','تورم البطن','فقدان شهية','زيادة وزن مفاجئة','فقدان وزن'],
-  limbs:['ألم مفاصل','تورم مفاصل','تيبس صباحي','ألم ظهر','ألم ينتشر للساق','تنميل الأطراف','ضعف العضلات','تورم القدم','صعوبة المشي','كسور متكررة','آلام عضلية','ألم عند المجهود','برودة الأطراف','تغير لون الأظافر','رعشة'],
+  head:['صداع شديد','صداع نابض','دوخة','إغماء','رؤية ضبابية','رؤية مزدوجة','تشويه الرؤية','بقعة مظلمة في الرؤية','ألم في العين','احمرار العين','حساسية للضوء','حساسية للصوت','تصلب الرقبة','صعوبة الكلام','شلل مفاجئ','ارتباك','فقدان الذاكرة','رعشة','وجه منتفخ','احتقان أنف','سيلان أنف','التهاب حلق','بحة صوت','عطس','نزيف أنف','طنين أذن','ألم أذن','حمى','قشعريرة','تعرق ليلي','فقدان حاسة الشم'],
+  chest:['ألم صدر','ألم صدر يتحسن بالانحناء للأمام','ضيق تنفس','خفقان','سرعة ضربات القلب','ضربات قلب غير منتظمة','سعال جاف','سعال بلغم','سعال دموي','صفير صدر','ضيق صدر','تعرق بارد','ألم ينتشر للذراع','ألم الكتف اليسر','غثيان مع ألم صدر','تورم القدمين','إرهاق شديد','فقدان الشهية','حمى مرتفعة','شحوب الوجه'],
+  abdomen:['ألم بطن','ألم حارق في الوسط','ألم أسفل يمين البطن','ألم أسفل يسار البطن','حرقة معدة','انتفاخ','غثيان','قيء','إسهال مزمن','إسهال دموي','إمساك','دم في البراز','بول دموي','بول رغوي','بول داكن','براز فاتح','حرقة تبول','كثرة التبول','تبول ليلي','اصفرار الجلد واليدين','تورم البطن','فقدان شهية','زيادة وزن مفاجئة','فقدان وزن','ألم أعلى البطن الأيمن','تورم حول العينين صباحاً'],
+  limbs:['ألم مفاصل','تورم مفاصل','تيبس صباحي','ألم ظهر','ألم ينتشر للساق','تنميل الأطراف','وخز في اليدين والقدمين','ألم حارق في الأطراف','ضعف العضلات','ألم عضلي منتشر','تورم القدم','صعوبة المشي','فقدان التوازن','كسور متكررة','آلام عضلية','ألم عند المجهود','برودة الأطراف','تغير لون الأظافر','رعشة','ألم يزداد ليلاً','ألم عند الضغط على نقاط محددة'],
   skin:['حكة شديدة','احمرار الجلد','طفح جلدي','بثور','جفاف الجلد','تشقق الجلد','لويحات جلدية','تقشر الجلد','تورم موضعي','ألم جلدي','تغير لون الجلد','شعر بارد عند اللمس','حروق جلدية','قشور فضية','ندوب جلدية'],
-  general:['إرهاق شديد','حمى','قشعريرة','تعرق زائد','فقدان وزن','زيادة وزن','فقدان الشهية','عطش زائد','كثرة التبول','ضعف عام','آلام جسم','تغير المزاج','اكتئاب','قلق','اضطراب النوم','صداع عام','دوخة عامة','تورم عام'],
+  general:['إرهاق شديد','إرهاق حتى بعد النوم','حمى','قشعريرة','تعرق زائد','تعرق ليلي','فقدان وزن غير مبرر','زيادة وزن','فقدان الشهية','عطش زائد','كثرة التبول','ضعف عام','آلام جسم واسعة','تغير المزاج','اكتئاب','قلق مستمر','اضطراب النوم','صداع عام','دوخة عامة','تورم عام','برودة مفرطة','سرعة التهيج','صعوبة التركيز','ضبابية الدماغ'],
 };
 
 function selectArea(area, el){
@@ -1015,14 +1046,14 @@ function selectInfo(type, val, el){
   el.classList.add('sel');
 }
 
-async function runAICheck(){
+function runAICheck(){
   // Collect selected symptoms
   selectedSymptoms = [...document.querySelectorAll('.sym-chip.sel')].map(e=>e.textContent.trim());
   if(selectedSymptoms.length===0){ alert('اختر عرضاً واحداً على الأقل!'); return; }
 
   goStep(3);
-  document.getElementById('aiLoading').style.display='block';
-  document.getElementById('aiDone').style.display='none';
+  document.getElementById('aiLoading').style.display='none';
+  document.getElementById('aiDone').style.display='block';
 
   // Build matches from DISEASES data
   const results = DISEASES.map(d=>{
@@ -1036,38 +1067,8 @@ async function runAICheck(){
     return {...d, matchCount:matches.length, matchSyms:matches, score};
   }).filter(d=>d.matchCount>0).sort((a,b)=>b.score-a.score);
 
-  // Call Claude AI for analysis
-  let aiText = '';
-  try {
-    const prompt = `أنت طبيب متخصص. المريض يعاني من الأعراض التالية: ${selectedSymptoms.join('، ')}.
-العمر: ${({child:'طفل',teen:'مراهق',adult:'بالغ',senior:'كبير في السن'})[checkerInfo.age]}.
-مدة الأعراض: ${({hours:'ساعات',days:'أيام',weeks:'أسابيع',months:'أشهر فأكثر'})[checkerInfo.dur]}.
-شدة الأعراض: ${({mild:'خفيفة',moderate:'متوسطة',severe:'شديدة'})[checkerInfo.sev]}.
+  const aiText = '';
 
-اكتب تحليلاً طبياً موجزاً (3-4 جمل) بالعربية يشمل:
-1. أبرز الأمراض المحتملة بناءً على هذه الأعراض مجتمعة
-2. ما إذا كانت الأعراض تستدعي الذهاب للطوارئ أم يمكن الانتظار
-3. نصيحة عملية واحدة
-
-تذكر: اكتب كطبيب حقيقي، مختصر ومفيد، بدون مقدمات.`;
-
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:400,
-        messages:[{role:'user', content:prompt}]
-      })
-    });
-    const data = await resp.json();
-    aiText = data.content?.[0]?.text || '';
-  } catch(e) {
-    aiText = '';
-  }
-
-  document.getElementById('aiLoading').style.display='none';
-  document.getElementById('aiDone').style.display='block';
 
   // Show results panel
   const panel = document.getElementById('resultsPanel');
@@ -1083,21 +1084,15 @@ async function runAICheck(){
       </div>
     </div>` : '';
 
-  const aiBox = aiText ? `
-    <div class="ai-analysis-box" style="grid-column:1/-1">
-      <div class="ai-analysis-title">🤖 تحليل الذكاء الاصطناعي الطبي</div>
-      <div class="ai-analysis-text">${aiText}</div>
-      <div style="font-size:11px;color:var(--gray-4);margin-top:10px;border-top:1px solid var(--gray-2);padding-top:8px">⚠️ هذا التحليل للاسترشاد فقط ولا يغني عن استشارة الطبيب</div>
-    </div>` : '';
 
   document.getElementById('resultsTitle').innerHTML = `
     <span>نتائج التحليل — ${selectedSymptoms.length} عرض — ${results.length} مرض محتمل</span>`;
 
   if(results.length===0){
-    grid.innerHTML = urgentBanner + aiBox + '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--gray-4)">لم يتم العثور على أمراض مطابقة. جرب أعراضاً أخرى.</div>';
+    grid.innerHTML = urgentBanner + '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--gray-4)">لم يتم العثور على أمراض مطابقة. جرب أعراضاً أخرى.</div>';
   } else {
     const top = results.slice(0,8);
-    grid.innerHTML = urgentBanner + aiBox + top.map((d,i)=>{
+    grid.innerHTML = urgentBanner + top.map((d,i)=>{
       const pct = Math.min(99, Math.round(d.score*100));
       const barColor = pct>=60?'var(--green)':pct>=35?'var(--orange)':'var(--gray-4)';
       const matchClass = pct>=50?'match-high':'match-mid';
@@ -1183,11 +1178,9 @@ function catLabel(cat){
 // ============================================
 // MODAL
 // ============================================
-let currentModalId = '';
 function openModal(id){
   const d = DISEASES.find(x=>x.id===id);
   if(!d) return;
-  currentModalId = id;
   const dots=[1,2,3,4,5].map(i=>`<span class="sdot${i<=d.severity?' filled':''}" style="color:${d.color};width:12px;height:12px;border-radius:50%;display:inline-block;background:${i<=d.severity?d.color:'var(--gray-3)'};margin-left:3px"></span>`).join('');
   const syms = d.symptoms.map(s=>`<div class="msym" style="background:${d.colorPale};color:${d.colorText}">• ${s}</div>`).join('');
   const warn = d.warning ? `<div class="modal-warning">⚠️ <div>${d.warning}</div></div>` : '';
@@ -1251,30 +1244,12 @@ function openModal(id){
       <div class="modal-warning" style="background:var(--primary-pale);border-color:var(--primary)">
         ℹ️ <div style="color:var(--primary)">هذه المعلومات للتثقيف فقط. استشر طبيبك للتشخيص والعلاج.</div>
       </div>
-      <div id="geminiAnswer" style="display:none;margin-top:12px;background:linear-gradient(135deg,#EBF5FB,#fff);border:1.5px solid #2980B9;border-radius:14px;padding:16px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1B6CA8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span style="font-weight:800;color:#1B6CA8;font-size:14px">تحليل Gemini AI</span>
-          <div id="geminiLoader" style="display:none;width:16px;height:16px;border:2px solid #2980B9;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:auto"></div>
-        </div>
-        <div id="geminiText" style="font-size:13px;line-height:1.9;color:#2C3E50"></div>
-        <div style="font-size:10px;color:#7F8C8D;margin-top:8px;padding-top:8px;border-top:1px solid #D5E8F5">⚠️ هذا التحليل بالذكاء الاصطناعي للتثقيف فقط ولا يُغني عن الطبيب</div>
-      </div>
-    </div>
     <!-- TIPS SECTION injected by JS -->
     <div class="modal-footer">
       <button class="modal-btn modal-btn-sec" onclick="closeModal()">إغلاق</button>
-      <button class="modal-btn" id="geminiBtn" style="background:linear-gradient(135deg,#1B6CA8,#4285F4);color:#fff;border:none;display:flex;align-items:center;gap:6px" onclick="askGemini(currentModalId)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        اسأل Gemini AI
-      </button>
+
     </div>`;
-  // Reset gemini box after HTML is built
-  const ga = document.getElementById('geminiAnswer');
-  if(ga) ga.style.display='none';
-  const gt = document.getElementById('geminiText');
-  if(gt) gt.innerHTML='';
-  document.getElementById('modal').classList.add('show');
+    document.getElementById('modal').classList.add('show');
 }
 
 function closeModal(){
@@ -1365,66 +1340,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 // ============================================
 // INIT
 // ============================================
-
-// ============================================
-// GEMINI AI — تحليل المرض
-// ============================================
-const GEMINI_KEY = 'AIzaSyDNH64-e1TL17CJxax2jfeGZhhqogV634I';
-
-async function askGemini(diseaseId){
-  const d = DISEASES.find(x=>x.id===diseaseId);
-  if(!d) return;
-
-  const box = document.getElementById('geminiAnswer');
-  const loader = document.getElementById('geminiLoader');
-  const textEl = document.getElementById('geminiText');
-
-  box.style.display='block';
-  loader.style.display='block';
-  textEl.innerHTML='<span style="color:#7F8C8D">جارٍ تحليل المرض بالذكاء الاصطناعي...</span>';
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
-
-  const prompt = `أنت طبيب متخصص ومعلم صحي. أكتب تحليلاً طبياً شاملاً عن مرض "${d.name}" بالعربية يشمل:
-
-1. **لماذا يحدث هذا المرض فعلاً؟** اشرح الآلية البيولوجية بأسلوب مبسط مثير للاهتمام
-2. **ما الذي يشعر به المريض فعلاً؟** صف التجربة بتعاطف وواقعية  
-3. **أهم 3 نصائح عملية يومية** لتحسين نوعية الحياة مع هذا المرض
-4. **إشارة تحذيرية واحدة** — متى يجب الذهاب للطبيب فوراً؟
-5. **حقيقة مثيرة** عن هذا المرض يجهلها معظم الناس
-
-الأعراض الموثقة: ${d.symptoms.join('، ')}
-الخطورة: ${d.severityLabel}
-
-أكتب بأسلوب إنساني دافئ، مختصر ومفيد، بدون عناوين رسمية — فقرات سلسة.`;
-
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,
-      {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          contents:[{parts:[{text:prompt}]}],
-          generationConfig:{temperature:0.7,maxOutputTokens:600}
-        })
-      }
-    );
-    const data = await resp.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتمكن الذكاء الاصطناعي من الإجابة الآن.';
-    
-    // Format the response with nice styling
-    const formatted = text
-      .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#1B6CA8">$1</strong>')
-      .replace(/\n\n/g, '</p><p style="margin-top:8px">')
-      .replace(/\n/g, '<br>');
-    
-    loader.style.display='none';
-    textEl.innerHTML = '<p>' + formatted + '</p>';
-  } catch(e) {
-    loader.style.display='none';
-    textEl.innerHTML = '<span style="color:var(--red)">حدث خطأ في الاتصال. تحقق من الإنترنت وحاول مجدداً.</span>';
-  }
-}
 
 // ============================================
 // UPDATE HERO STATS
